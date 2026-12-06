@@ -1,0 +1,93 @@
+name: Deploy
+
+# push to main -> CI -> build Docker image -> push to GitHub Container
+# Registry (ghcr.io) -> the VPS pulls the new image and restarts the web container.
+# Can also be started by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  image:
+    name: Build and push image
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      built: ${{ steps.check.outputs.ready }}
+    steps:
+      # NEXT_PUBLIC_API_URL is inlined at build time. Until the repository variable
+      # exists (Settings > Secrets and variables > Actions > Variables), skip the image.
+      - id: check
+        env:
+          API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+        run: |
+          if [ -n "$API_URL" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "::warning::NEXT_PUBLIC_API_URL variable not set: skipping image"; fi
+
+      - if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      # ghcr.io image names must be lowercase.
+      - if: steps.check.outputs.ready == 'true'
+        id: name
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - if: steps.check.outputs.ready == 'true'
+        uses: docker/setup-buildx-action@v3
+
+      - if: steps.check.outputs.ready == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - if: steps.check.outputs.ready == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}
+          tags: |
+            ${{ steps.name.outputs.image }}:latest
+            ${{ steps.name.outputs.image }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to VPS
+    needs: image
+    if: needs.image.outputs.built == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      # Until the VPS secrets exist the image is still built; only this step is skipped.
+      - id: check
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if [ -n "$VPS_HOST" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "VPS_HOST secret not set: skipping deploy"; fi
+
+      - if: steps.check.outputs.ready == 'true'
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            set -e
+            cd /opt/makora
+            docker compose --profile web pull web
+            docker compose --profile web up -d web
+            docker image prune -f

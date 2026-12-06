@@ -1,0 +1,45 @@
+name: Supply-chain scan
+
+# Only supply-chain attacks: packages from outside the npm registry, known malware,
+# and tampered packages (bad registry signatures). Ordinary vulnerabilities (CVEs) are ignored on purpose.
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+  push:
+    branches: [stage, main]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned to commit SHAs (tags can be moved). Refresh with the dep-guard-setup skill.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      # 1. Every dependency must come from the npm registry over https.
+      - name: Lockfile sources (lockfile-lint)
+        run: npx --yes lockfile-lint@5.1.0 --path package-lock.json --type npm --allowed-hosts npm --validate-https
+
+      # 2. No installed package version is reported as malware (OSV MAL-* advisories).
+      - name: Malware scan
+        run: node .github/scripts/malware-scan.mjs package-lock.json
+
+      # 3. Install with package scripts disabled, then check the packages were not tampered with.
+      - name: Install (scripts disabled)
+        run: npm ci --ignore-scripts
+      - name: Verify registry signatures and provenance
+        run: npm audit signatures
