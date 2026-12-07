@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import Container from "../ui/Container";
 import Icon from "../ui/Icon";
 import Reveal from "../ui/Reveal";
@@ -73,7 +73,6 @@ function Dot({ state }: { state: Step["state"] }) {
 }
 
 function Segment({ index, filled }: { index: number; filled: boolean }) {
-  const reduce = useReducedMotion();
   const delay = index * 0.5;
   const fill = (axis: "x" | "y", cls: string) => {
     if (!filled) return null;
@@ -86,7 +85,7 @@ function Segment({ index, filled }: { index: number; filled: boolean }) {
         initial={hidden}
         whileInView={shown}
         viewport={{ once: true, margin: "-80px" }}
-        transition={reduce ? { duration: 0 } : { duration: 0.6, delay, ease: "easeOut" }}
+        transition={{ duration: 0.6, delay, ease: "easeOut" }}
       />
     );
   };

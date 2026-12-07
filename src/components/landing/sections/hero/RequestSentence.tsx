@@ -155,7 +155,7 @@ export default function RequestSentence() {
   const set = (k: FieldKey) => (val: string) => setV((p) => ({ ...p, [k]: val }));
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <p className="font-serif text-[24px] leading-[1.25] tracking-[-0.01em] text-ink md:text-[34px] md:leading-[1.1] md:tracking-[-0.015em]">
         I want someone to{" "}
         <Word label="What they do" options={FIELDS.mode} value={v.mode} onChange={set("mode")} />{" "}

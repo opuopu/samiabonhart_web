@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import SectionLabel from "../ui/SectionLabel";
@@ -14,7 +14,6 @@ const stats = [
 ];
 
 export default function ForCreators() {
-  const reduce = useReducedMotion();
   return (
     <section id="creators" className="bg-brand py-16 md:py-24">
       <Container className="grid items-center gap-12 md:grid-cols-2 md:gap-10 lg:gap-24">
@@ -42,9 +41,7 @@ export default function ForCreators() {
               initial={{ opacity: 0, y: 20, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={
-                reduce ? { duration: 0 } : { type: "spring", stiffness: 160, damping: 16, delay: 0.3 }
-              }
+              transition={{ type: "spring", stiffness: 160, damping: 16, delay: 0.3 }}
               className="absolute right-0 top-[44px] rounded-lg bg-cream px-[18px] py-3 shadow-lg lg:top-[60px]"
             >
               <p className="text-xs text-muted">Paid out</p>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import Container from "../ui/Container";
 import Icon from "../ui/Icon";
 import Reveal from "../ui/Reveal";
@@ -86,21 +86,16 @@ function Logo() {
 }
 
 export default function HelpQuestions() {
-  const reduce = useReducedMotion();
   const [tab, setTab] = useState<TabId>("create");
   const [added, setAdded] = useState<Record<TabId, QA[]>>({ create: [], creator: [] });
 
   const thread = [...faq[tab].open, ...added[tab]];
   const remaining = faq[tab].more.filter((m) => !added[tab].includes(m));
 
-  // Keep initial/animate even with reduced motion so the server's hidden
-  // first frame is always animated to visible; only the duration changes.
   const bubble = (delay = 0) => ({
     initial: { opacity: 0, y: 12, scale: 0.97 },
     animate: { opacity: 1, y: 0, scale: 1 },
-    transition: reduce
-      ? { duration: 0 }
-      : { duration: 0.35, delay, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.35, delay, ease: [0.22, 1, 0.36, 1] as const },
   });
 
   return (
@@ -171,9 +166,7 @@ export default function HelpQuestions() {
                         <motion.span
                           layoutId="faq-pill"
                           className="absolute inset-0 rounded-full bg-surface shadow-sm"
-                          transition={
-                            reduce ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 34 }
-                          }
+                          transition={{ type: "spring", stiffness: 400, damping: 34 }}
                         />
                       )}
                       <span className="relative">{t.label}</span>
@@ -222,8 +215,8 @@ export default function HelpQuestions() {
                     {remaining.map((m) => (
                       <motion.li
                         key={m.q}
-                        layout={!reduce}
-                        exit={reduce ? undefined : { opacity: 0, scale: 0.9 }}
+                        layout
+                        exit={{ opacity: 0, scale: 0.9 }}
                         transition={{ duration: 0.2 }}
                       >
                         <button
