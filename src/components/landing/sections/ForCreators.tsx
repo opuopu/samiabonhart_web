@@ -59,6 +59,9 @@ export default function ForCreators() {
             Set your own prices and hours. Turn on “available now” when you’re free and clients
             nearby can book you on the spot. No follower minimum.
           </p>
+          <p className="mt-4 max-w-[580px] text-base leading-relaxed text-cream lg:text-lg">
+            Show your work. Add up to 6 photos or videos for free. Add more with Plus.
+          </p>
           <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-4 sm:gap-x-10">
             {stats.map((s) => (
               <div key={s.label}>

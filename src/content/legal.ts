@@ -1,5 +1,7 @@
 // Draft legal text from the client's prototype (makora-demo.html, v9).
 // Copied word for word. Placeholders in [brackets] are for the client's lawyer.
+// To swap in the lawyer's final text: replace the title, intro and sections of a page below.
+// The URL of each page is its key (/terms, /privacy, /guidelines, /creator-terms, /refunds).
 export type LegalSlug = "terms" | "privacy" | "guidelines" | "creator-terms" | "refunds";
 
 export type LegalPage = {

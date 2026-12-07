@@ -9,7 +9,6 @@ const MODES = [
     img: "shoot-dinner",
     alt: "Friends laughing around a candlelit dinner table.",
     title: "For me",
-    price: "from $45",
     body: "They shoot it. You get edited photos the same night.",
   },
   {
@@ -17,7 +16,6 @@ const MODES = [
     img: "creator-2",
     alt: "A creator holding a gimbal-mounted phone to film.",
     title: "With me",
-    price: "from $40",
     body: "Make a Reel together. They direct, film and cut it.",
   },
   {
@@ -25,7 +23,6 @@ const MODES = [
     img: "shoot-cafe",
     alt: "Two people looking at a phone together over a beer.",
     title: "Teach me",
-    price: "from $30",
     body: "Learn light, angles and editing on your own phone.",
   },
 ];
@@ -43,7 +40,7 @@ export default function Modes() {
               </h2>
             </div>
             <p className="max-w-[380px] text-[17px] leading-normal text-muted">
-              Every session is one hour or less, nearby, and paid through Makora.
+              Every session is one hour or less, nearby, and paid through Makora. Creators set their own rates. Examples from $30.
             </p>
           </div>
         </Reveal>
@@ -66,7 +63,6 @@ export default function Modes() {
                     <h3 className="font-serif text-[24px] leading-[1.2] text-ink md:text-[26px]">
                       {m.title}
                     </h3>
-                    <span className="ml-auto text-[13px] font-semibold text-brand">{m.price}</span>
                   </div>
                   <p className="mt-3 text-[15px] leading-[1.45] text-muted">{m.body}</p>
                 </article>

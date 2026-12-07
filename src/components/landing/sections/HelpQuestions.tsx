@@ -31,12 +31,16 @@ const faq: Record<TabId, { open: QA[]; more: QA[] }> = {
     ],
     more: [
       {
+        q: "How old do I need to be?",
+        a: "You must be 18 or older to use Makora.",
+      },
+      {
         q: "Is my payment safe?",
         a: "Makora holds your money until you approve the session. The creator is paid only after that, or automatically 48 hours later if you don’t report a problem.",
       },
       {
         q: "What if I need to cancel?",
-        a: "Free until the creator accepts. After that, 48 hours or more ahead you get credit minus 10%; under 48 hours, 50%. If the creator cancels, you get everything back.",
+        a: "Cancel for free until the creator accepts. After that: cancel 48 hours or more before the session and you get a refund as Makora credit, minus the 10% service charge. Cancel less than 48 hours before and you get 50% back and the creator keeps 50%.",
       },
       {
         q: "Why book inside the app?",
@@ -52,13 +56,16 @@ const faq: Record<TabId, { open: QA[]; more: QA[] }> = {
       },
       {
         q: "What is Makora Plus?",
-        a: "An optional membership. See creators up to 100 miles away, explore other cities before a trip, message creators ahead of time, see who viewed you and join meetups. Try it free for 3 days. Safety features are free for everyone.",
+        a: "Makora Plus is an optional paid upgrade. With Plus you can see creators in other cities and other states, message creators before a trip, see who viewed your profile, browse privately, join meetups, and add more than 6 photos and videos of your work. Plus is not a badge. You can cancel anytime in the App Store or Google Play.",
       },
     ],
   },
   creator: {
     open: [
-      { q: "Who can join?", a: "Anyone 18+ with a phone and a photo ID. No follower minimum." },
+      {
+        q: "Who can join?",
+        a: "Anyone with a phone and a photo ID. No follower minimum. You must be 18 or older to use Makora.",
+      },
       {
         q: "How do I get paid?",
         a: "You keep 90%. Money is released when the client approves or after 48 hours, and reaches your bank in 24–48 hours.",

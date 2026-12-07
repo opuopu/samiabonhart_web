@@ -1,8 +1,12 @@
-const appStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL || "#download";
-const playStoreUrl = process.env.NEXT_PUBLIC_PLAY_STORE_URL || "#download";
+import type { ReactNode } from "react";
+
+// Store links. Set these in Vercel when the apps are approved, then redeploy.
+// Until then the badges show but link nowhere.
+const appStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL;
+const playStoreUrl = process.env.NEXT_PUBLIC_PLAY_STORE_URL;
 
 const badgeClass =
-  "inline-flex h-14 items-center gap-3 rounded-xl bg-ink px-5 text-left text-cream transition-colors hover:bg-inverse";
+  "inline-flex h-14 items-center gap-3 rounded-xl bg-ink px-5 text-left text-cream transition-colors";
 
 function AppleGlyph() {
   return (
@@ -20,24 +24,38 @@ function PlayGlyph() {
   );
 }
 
-/** App Store and Google Play badges. Links come from env until the apps are live. */
+function Badge({ href, label, children }: { href?: string; label: string; children: ReactNode }) {
+  if (href)
+    return (
+      <a href={href} target="_blank" rel="noopener" className={`${badgeClass} hover:bg-inverse`}>
+        {children}
+      </a>
+    );
+  return (
+    <span role="img" aria-label={`${label}, coming soon`} className={badgeClass}>
+      {children}
+    </span>
+  );
+}
+
+/** App Store and Google Play badges. */
 export default function StoreBadges({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
-      <a href={appStoreUrl} className={badgeClass}>
+      <Badge href={appStoreUrl} label="Download on the App Store">
         <AppleGlyph />
         <span className="flex flex-col leading-tight">
           <span className="text-[11px]">Download on the</span>
           <span className="text-[17px] font-semibold">App Store</span>
         </span>
-      </a>
-      <a href={playStoreUrl} className={badgeClass}>
+      </Badge>
+      <Badge href={playStoreUrl} label="Get it on Google Play">
         <PlayGlyph />
         <span className="flex flex-col leading-tight">
           <span className="text-[11px]">Get it on</span>
           <span className="text-[17px] font-semibold">Google Play</span>
         </span>
-      </a>
+      </Badge>
     </div>
   );
 }

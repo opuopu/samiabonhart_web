@@ -107,10 +107,16 @@ function Segment({ index, filled }: { index: number; filled: boolean }) {
   );
 }
 
+const safetyTools = [
+  { icon: "shield", text: "Report or block anyone from Settings." },
+  { icon: "lock", text: "Visit the Safety center any time." },
+  { icon: "check", text: "Every session has a 4-digit code so you know you’re meeting the right person." },
+] as const;
+
 const proofs = [
   {
     title: "A real person, checked",
-    body: "Every creator is ID-checked before their first booking. Makora+ is earned through real, completed sessions.",
+    body: "Trusted badge: earned by creators with 20 bookings, 10 different clients, a 4.5 rating or better and a verified ID. The blue check means a creator’s ID has been verified.",
   },
   {
     title: "Contact details stay hidden",
@@ -244,6 +250,22 @@ export default function HelpMoney() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-6">
+          <ul className="grid gap-3 md:grid-cols-3">
+            {safetyTools.map((t) => (
+              <li
+                key={t.text}
+                className="flex items-start gap-3 rounded-[20px] bg-page/70 p-5 text-[15px] leading-snug text-ink"
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-cream">
+                  <Icon name={t.icon} size={15} strokeWidth={2.2} />
+                </span>
+                {t.text}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </Container>
     </section>
   );

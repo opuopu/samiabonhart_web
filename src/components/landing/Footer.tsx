@@ -60,7 +60,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-cream/15 pt-6 text-[13px] text-cream/70 sm:flex-row sm:justify-between">
-          <p>© 2026 Makora. Name is provisional.</p>
+          <p>© 2026 Makora. You must be 18 or older to use Makora.</p>
           <p>Miami, FL</p>
         </div>
       </Container>
