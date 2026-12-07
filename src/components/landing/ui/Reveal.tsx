@@ -16,15 +16,17 @@ export default function Reveal({
   y?: number;
   className?: string;
 }) {
+  // Always render the motion element: the server cannot know the user's
+  // reduced-motion setting, so swapping to a plain div on the client would
+  // leave the server's opacity:0 style in place and hide the content.
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

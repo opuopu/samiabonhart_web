@@ -79,16 +79,14 @@ function Segment({ index, filled }: { index: number; filled: boolean }) {
     if (!filled) return null;
     const hidden = axis === "x" ? { scaleX: 0 } : { scaleY: 0 };
     const shown = axis === "x" ? { scaleX: 1 } : { scaleY: 1 };
-    return reduce ? (
-      <span className={`block bg-brand ${cls}`} />
-    ) : (
+    return (
       <motion.span
         className={`block bg-brand ${cls}`}
         style={{ transformOrigin: axis === "x" ? "left" : "top" }}
         initial={hidden}
         whileInView={shown}
         viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6, delay, ease: "easeOut" }}
+        transition={reduce ? { duration: 0 } : { duration: 0.6, delay, ease: "easeOut" }}
       />
     );
   };

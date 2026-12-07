@@ -39,10 +39,12 @@ export default function ForCreators() {
               />
             </div>
             <motion.div
-              initial={reduce ? false : { opacity: 0, y: 20, scale: 0.9 }}
+              initial={{ opacity: 0, y: 20, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ type: "spring", stiffness: 160, damping: 16, delay: 0.3 }}
+              transition={
+                reduce ? { duration: 0 } : { type: "spring", stiffness: 160, damping: 16, delay: 0.3 }
+              }
               className="absolute right-0 top-[44px] rounded-lg bg-cream px-[18px] py-3 shadow-lg lg:top-[60px]"
             >
               <p className="text-xs text-muted">Paid out</p>

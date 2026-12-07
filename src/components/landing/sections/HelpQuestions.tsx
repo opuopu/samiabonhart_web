@@ -93,14 +93,15 @@ export default function HelpQuestions() {
   const thread = [...faq[tab].open, ...added[tab]];
   const remaining = faq[tab].more.filter((m) => !added[tab].includes(m));
 
-  const bubble = (delay = 0) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 12, scale: 0.97 },
-          animate: { opacity: 1, y: 0, scale: 1 },
-          transition: { duration: 0.35, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
+  // Keep initial/animate even with reduced motion so the server's hidden
+  // first frame is always animated to visible; only the duration changes.
+  const bubble = (delay = 0) => ({
+    initial: { opacity: 0, y: 12, scale: 0.97 },
+    animate: { opacity: 1, y: 0, scale: 1 },
+    transition: reduce
+      ? { duration: 0 }
+      : { duration: 0.35, delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
 
   return (
     <section id="faq" className="bg-surface py-16 md:py-24">
