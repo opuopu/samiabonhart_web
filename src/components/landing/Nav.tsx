@@ -2,15 +2,16 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import Container from "./ui/Container";
 import Icon from "./ui/Icon";
 import { buttonClasses } from "./ui/Button";
 
 const links = [
-  { href: "#how", label: "How it works" },
-  { href: "#creators", label: "For creators" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#how", label: "How it works" },
+  { href: "/#creators", label: "For creators" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Nav() {
@@ -20,7 +21,7 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-50 bg-page/95 backdrop-blur">
       <Container className="flex h-[72px] items-center justify-between md:h-[90px]">
-        <a href="#" aria-label="Makora home" onClick={close}>
+        <Link href="/" aria-label="Makora home" onClick={close}>
           <Image
             src="/brand/makora-wordmark-forest.svg"
             alt="Makora"
@@ -29,16 +30,16 @@ export default function Nav() {
             priority
             className="h-[18px] w-auto md:h-5"
           />
-        </a>
+        </Link>
         <nav className="hidden items-center gap-10 md:flex" aria-label="Main">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-[15px] text-ink hover:text-brand">
+            <Link key={l.href} href={l.href} className="text-[15px] text-ink hover:text-brand">
               {l.label}
-            </a>
+            </Link>
           ))}
-          <a href="#download" className={buttonClasses("primary", "h-[42px]")}>
+          <Link href="/#download" className={buttonClasses("primary", "h-[42px]")}>
             Get Makora
-          </a>
+          </Link>
         </nav>
         <button
           type="button"
@@ -62,22 +63,22 @@ export default function Nav() {
           >
             <nav className="flex flex-col gap-1 px-5 py-4" aria-label="Mobile">
               {links.map((l) => (
-                <a
+                <Link
                   key={l.href}
                   href={l.href}
                   onClick={close}
                   className="py-3 text-[17px] text-ink"
                 >
                   {l.label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#download"
+              <Link
+                href="/#download"
                 onClick={close}
                 className={buttonClasses("primary", "mt-2 w-full")}
               >
                 Get Makora
-              </a>
+              </Link>
             </nav>
           </motion.div>
         )}

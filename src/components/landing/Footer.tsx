@@ -5,9 +5,9 @@ const columns = [
   {
     title: "Makora",
     links: [
-      { label: "How it works", href: "#how" },
-      { label: "For creators", href: "#creators" },
-      { label: "FAQ", href: "#faq" },
+      { label: "How it works", href: "/#how" },
+      { label: "For creators", href: "/#creators" },
+      { label: "FAQ", href: "/#faq" },
     ],
   },
   {
@@ -16,13 +16,8 @@ const columns = [
       { label: "Terms", href: "/terms" },
       { label: "Privacy", href: "/privacy" },
       { label: "Creator terms", href: "/creator-terms" },
-    ],
-  },
-  {
-    title: "Follow",
-    links: [
-      { label: "Instagram", href: "https://instagram.com/makora" },
-      { label: "TikTok", href: "https://tiktok.com/@makora" },
+      { label: "Refund policy", href: "/refunds" },
+      { label: "Community guidelines", href: "/guidelines" },
     ],
   },
 ];
