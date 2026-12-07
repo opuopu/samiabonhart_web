@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Reveal from "../ui/Reveal";
+import Container from "../ui/Container";
 import Icon from "../ui/Icon";
 import { buttonClasses } from "../ui/Button";
 import RequestSentence from "./hero/RequestSentence";
@@ -7,8 +8,8 @@ import RequestSentence from "./hero/RequestSentence";
 export default function Hero() {
   return (
     <section id="hero" className="bg-page pb-12 pt-10 md:pt-14 lg:pb-16 lg:pt-8">
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,43%)] lg:items-start">
-        <div className="px-5 md:px-10 lg:pl-[max(2.5rem,calc((100vw-1200px)/2))] lg:pr-10 lg:pt-20">
+      <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-center lg:gap-14">
+        <div className="lg:py-10">
           <Reveal>
             <h1 className="font-serif text-[34px] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[52px] lg:text-[56px] xl:text-[72px] xl:leading-none">
               A creator down the street,{" "}
@@ -37,23 +38,23 @@ export default function Hero() {
             </p>
           </Reveal>
         </div>
-        <figure className="mt-10 lg:mt-0">
-          <div className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[16/10] lg:aspect-[620/680]">
+        <figure>
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl md:aspect-[16/10] lg:aspect-[5/6]">
             <Image
               src="/images/hero.jpg"
               alt="A photographer crouching to shoot a person posing against a sunlit warehouse wall in Wynwood."
               fill
               priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1200px) 550px, (min-width: 1024px) 46vw, 100vw"
               className="object-cover"
             />
           </div>
-          <figcaption className="mt-4 max-w-[400px] px-5 text-xs leading-[1.45] text-muted md:px-10 lg:px-0">
+          <figcaption className="mt-4 max-w-[400px] text-xs leading-[1.45] text-muted">
             Wynwood, 6:40 pm. Ana is shooting Leo’s new jacket against the warehouse wall. One hour,
             $90, booked that afternoon.
           </figcaption>
         </figure>
-      </div>
+      </Container>
     </section>
   );
 }
