@@ -9,7 +9,7 @@ import ForCreators from "@/components/landing/sections/ForCreators";
 import CityFirst from "@/components/landing/sections/CityFirst";
 import HelpMoney from "@/components/landing/sections/HelpMoney";
 import HelpQuestions from "@/components/landing/sections/HelpQuestions";
-import WaitlistBand from "@/components/landing/sections/WaitlistBand";
+import DownloadBand from "@/components/landing/sections/DownloadBand";
 
 export default function Home() {
   return (
@@ -25,7 +25,7 @@ export default function Home() {
         <CityFirst />
         <HelpMoney />
         <HelpQuestions />
-        <WaitlistBand />
+        <DownloadBand />
       </main>
       <Footer />
     </>

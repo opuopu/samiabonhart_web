@@ -1,6 +1,7 @@
 import Image from "next/image";
-import EmailForm from "../ui/EmailForm";
 import Reveal from "../ui/Reveal";
+import Icon from "../ui/Icon";
+import { buttonClasses } from "../ui/Button";
 import RequestSentence from "./hero/RequestSentence";
 
 export default function Hero() {
@@ -22,9 +23,17 @@ export default function Hero() {
             <p className="mt-2 text-[13px] text-muted">Tap an underlined word to change it.</p>
           </Reveal>
           <Reveal delay={0.2} className="mt-8 max-w-[520px]">
-            <EmailForm buttonLabel="Tell me who’s free" arrow />
+            <div className="flex flex-wrap gap-3">
+              <a href="#download" className={buttonClasses("primary")}>
+                Get Makora
+                <Icon name="arrow-right" size={18} />
+              </a>
+              <a href="#how" className={buttonClasses("light", "border border-stone")}>
+                See how it works
+              </a>
+            </div>
             <p className="mt-4 text-[13px] text-muted">
-              Free to join. No booking fee. Creators keep 90% of every job.
+              Free to download · iPhone and Android · Creators, you can sign up too
             </p>
           </Reveal>
         </div>

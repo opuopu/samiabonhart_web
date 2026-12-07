@@ -36,8 +36,8 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
-          <a href="#waitlist" className={buttonClasses("primary", "h-[42px]")}>
-            Join the waitlist
+          <a href="#download" className={buttonClasses("primary", "h-[42px]")}>
+            Get Makora
           </a>
         </nav>
         <button
@@ -72,11 +72,11 @@ export default function Nav() {
                 </a>
               ))}
               <a
-                href="#waitlist"
+                href="#download"
                 onClick={close}
                 className={buttonClasses("primary", "mt-2 w-full")}
               >
-                Join the waitlist
+                Get Makora
               </a>
             </nav>
           </motion.div>

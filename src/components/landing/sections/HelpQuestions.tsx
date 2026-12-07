@@ -47,8 +47,12 @@ const faq: Record<TabId, { open: QA[]; more: QA[] }> = {
         a: "Yes. Pick “Teach me” and learn light, angles and editing on your own phone.",
       },
       {
-        q: "When does it launch?",
-        a: "Soon. Join the waitlist and we’ll tell you first.",
+        q: "Where can I get it?",
+        a: "On the App Store and Google Play. Free to download.",
+      },
+      {
+        q: "What is Makora Plus?",
+        a: "An optional membership. See creators up to 100 miles away, explore other cities before a trip, message creators ahead of time, see who viewed you and join meetups. Try it free for 3 days. Safety features are free for everyone.",
       },
     ],
   },
@@ -60,7 +64,13 @@ const faq: Record<TabId, { open: QA[]; more: QA[] }> = {
         a: "You keep 90%. Money is released when the client approves or after 48 hours, and reaches your bank in 24–48 hours.",
       },
     ],
-    more: [{ q: "Can I set my own prices?", a: "Yes, your prices, your hours." }],
+    more: [
+      { q: "Can I set my own prices?", a: "Yes, your prices, your hours." },
+      {
+        q: "Do I need to verify my ID?",
+        a: "Yes, once. A quick ID + selfie video check gives you the blue check. Until then your profile stays hidden and you can’t take bookings.",
+      },
+    ],
   },
 };
 

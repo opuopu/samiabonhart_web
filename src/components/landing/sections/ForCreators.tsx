@@ -69,10 +69,10 @@ export default function ForCreators() {
             ))}
           </dl>
           <a
-            href="#waitlist"
+            href="#download"
             className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-marigold px-6 text-[15px] font-semibold text-ink transition-colors hover:bg-cream"
           >
-            Apply as a creator
+            Get Makora as a creator
             <Icon name="arrow-right" size={18} />
           </a>
         </Reveal>

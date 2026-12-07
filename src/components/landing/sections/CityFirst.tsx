@@ -4,10 +4,10 @@ import SectionLabel from "../ui/SectionLabel";
 import Icon from "../ui/Icon";
 
 const cities = [
-  { name: "Miami", note: "Waitlist open", open: true },
-  { name: "New York", note: "Join the waitlist" },
-  { name: "Los Angeles", note: "Join the waitlist" },
-  { name: "London", note: "Join the waitlist" },
+  { name: "Miami", note: "Open", open: true },
+  { name: "New York", note: "Open", open: true },
+  { name: "Los Angeles", note: "Open", open: true },
+  { name: "London", note: "Open", open: true },
 ];
 
 export default function CityFirst() {
@@ -20,22 +20,15 @@ export default function CityFirst() {
             Your city, <em className="text-lime">first.</em>
           </h2>
           <p className="mt-5 max-w-[620px] text-base leading-relaxed text-cream lg:text-lg">
-            Makora is open to the world. Join the waitlist for your city and be one of the first
-            creators on the map, whether you want to make content or help others make it.
+            Makora is open to the world. Download it, pick your city and see creators near you.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8">
             <a
-              href="#waitlist"
+              href="#download"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-marigold px-6 text-[15px] font-semibold text-ink transition-colors hover:bg-cream"
             >
-              I want to make content
+              Get Makora
               <Icon name="arrow-right" size={18} />
-            </a>
-            <a
-              href="#waitlist"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-cream px-6 text-[15px] font-semibold text-brand transition-colors hover:bg-white"
-            >
-              I’m a creator
             </a>
           </div>
         </Reveal>
@@ -58,8 +51,8 @@ export default function CityFirst() {
               </li>
             ))}
             <li className="flex items-center justify-between gap-3 py-5">
-              <span className="font-serif text-2xl italic text-lime">Your city</span>
-              <span className="text-[13px] text-cream">Tell us where</span>
+              <span className="font-serif text-2xl italic text-lime">Anywhere else</span>
+              <span className="text-[13px] text-cream">Open</span>
             </li>
           </ul>
         </Reveal>
