@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Lora } from "next/font/google";
 import StoreProvider from "@/redux/StoreProvider";
+import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,10 +16,24 @@ const lora = Lora({
   style: ["normal", "italic"],
 });
 
+const appleAppId = process.env.NEXT_PUBLIC_APPLE_APP_ID;
+
 export const metadata: Metadata = {
-  title: "Makora · Book a local content creator",
-  description:
-    "Need someone to take your pic tonight? Creators near you can shoot it, film it, or teach you how.",
+  metadataBase: new URL(siteUrl),
+  title: { default: "Makora · Book a local content creator", template: "%s · Makora" },
+  description: siteDescription,
+  applicationName: siteName,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName,
+    title: "Makora · Book a local content creator",
+    description: siteDescription,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image", title: "Makora · Book a local content creator", description: siteDescription },
+  // Safari smart app banner. Only added once the App Store id is set.
+  ...(appleAppId ? { itunes: { appId: appleAppId } } : {}),
   icons: {
     icon: [
       { url: "/brand/android-chrome-192.png", sizes: "192x192", type: "image/png" },

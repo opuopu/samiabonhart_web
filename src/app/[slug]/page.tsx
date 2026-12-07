@@ -3,10 +3,13 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/landing/Nav";
 import Footer from "@/components/landing/Footer";
 import Container from "@/components/landing/ui/Container";
-import { legalPages, type LegalSlug } from "@/content/legal";
+import { legalPages } from "@/content/legal";
+import { getLegalPage } from "@/lib/legalApi";
 
 // Only the legal pages exist under this route; anything else is a 404.
 export const dynamicParams = false;
+// ISR: pages are rebuilt in the background at most once an hour.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return Object.keys(legalPages).map((slug) => ({ slug }));
@@ -15,12 +18,12 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const page = legalPages[(await params).slug as LegalSlug];
+  const page = await getLegalPage((await params).slug);
   return page ? { title: `${page.title} · Makora` } : {};
 }
 
 export default async function LegalPage({ params }: Props) {
-  const page = legalPages[(await params).slug as LegalSlug];
+  const page = await getLegalPage((await params).slug);
   if (!page) notFound();
 
   return (
@@ -40,7 +43,9 @@ export default async function LegalPage({ params }: Props) {
             {page.sections.map((s) => (
               <section key={s.heading}>
                 <h2 className="font-serif text-[22px] leading-snug text-ink">{s.heading}</h2>
-                {s.body && <p className="mt-2 text-base leading-relaxed text-ink/80">{s.body}</p>}
+                {s.body.split(/\n{2,}/).filter(Boolean).map((para, i) => (
+                  <p key={i} className="mt-2 whitespace-pre-line text-base leading-relaxed text-ink/80">{para}</p>
+                ))}
               </section>
             ))}
           </div>

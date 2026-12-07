@@ -1,6 +1,6 @@
 name: CI
 
-# Lint, type check and build on pull requests, pushes to stage, and when
+# Lint, type check, test and build on pull requests, pushes to stage, and when
 # called from deploy.yml (which runs on main).
 on:
   pull_request:
@@ -20,6 +20,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
         env:
           NEXT_PUBLIC_API_URL: http://localhost:5000/api/v1
