@@ -27,7 +27,8 @@ export default async function LegalPage({ params }: Props) {
     <>
       <Nav />
       <main className="bg-page py-12 md:py-20">
-        <Container className="max-w-[760px]">
+        <Container>
+          <div className="max-w-[760px]">
           <p className="inline-block rounded-full bg-blush px-3 py-1 text-xs font-medium text-ink">
             Draft · under legal review
           </p>
@@ -42,6 +43,7 @@ export default async function LegalPage({ params }: Props) {
                 {s.body && <p className="mt-2 text-base leading-relaxed text-ink/80">{s.body}</p>}
               </section>
             ))}
+          </div>
           </div>
         </Container>
       </main>
