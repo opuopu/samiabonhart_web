@@ -62,6 +62,10 @@ export default function ForCreators() {
           <p className="mt-4 max-w-[580px] text-base leading-relaxed text-cream lg:text-lg">
             Show your work. Add up to 6 photos or videos for free. Add more with Plus.
           </p>
+          <p className="mt-4 max-w-[580px] text-base leading-relaxed text-cream lg:text-lg">
+            Creator spots open by invite. Have a creator code? Enter it in the app. No code yet?
+            Request access in the app and we’ll get back to you.
+          </p>
           <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-4 sm:gap-x-10">
             {stats.map((s) => (
               <div key={s.label}>
