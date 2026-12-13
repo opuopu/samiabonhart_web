@@ -37,10 +37,10 @@ jobs:
       - if: steps.check.outputs.ready == 'true'
         uses: actions/checkout@v4
 
-      # ghcr.io image names must be lowercase.
+      # ghcr.io image names must be lowercase; must match deploy/docker-compose.yml (makora-*).
       - if: steps.check.outputs.ready == 'true'
         id: name
-        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/makora-web" >> "$GITHUB_OUTPUT"
 
       - if: steps.check.outputs.ready == 'true'
         uses: docker/setup-buildx-action@v3
