@@ -5,24 +5,27 @@ import SectionLabel from "../ui/SectionLabel";
 
 const CARDS = [
   {
-    img: "shoot-dinner",
-    alt: "Friends laughing around a candlelit dinner table.",
+    img: "problem-cafe-selfie",
+    pos: "object-[center_15%]",
+    alt: "Two friends laughing outside a café, stuck taking a selfie at arm’s length.",
     label: "Dinner tonight",
     title: "Nobody to take your picture.",
     body: "Book a creator nearby who will direct you and capture your best content.",
     bg: "bg-marigold",
   },
   {
-    img: "shoot-street",
-    alt: "A creator filming a group dancing in front of a sandstone arcade.",
+    img: "problem-elevator-trend",
+    pos: "object-[center_55%]",
+    alt: "A group of friends posing for a mirror video in a hotel lift.",
     label: "The hottest trend",
     title: "You can’t pull off the transition.",
     body: "Learn it hands-on from someone who’s already done it a hundred times.",
     bg: "bg-blush",
   },
   {
-    img: "creator-5",
-    alt: "A creator with braids filming herself on a phone gimbal.",
+    img: "problem-viral-look",
+    pos: "object-[center_40%]",
+    alt: "A man with bold orange eye make-up posing while several phones film him.",
     label: "You keep posting",
     title: "Nothing is going viral.",
     body: "Get hooks, formats and a plan from a creator who knows what works.",
@@ -64,7 +67,7 @@ export default function Problems() {
                       alt={c.alt}
                       fill
                       sizes="(min-width: 1280px) 384px, (min-width: 1024px) 33vw, (min-width: 768px) 58vw, 100vw"
-                      className="object-cover"
+                      className={`object-cover ${c.pos}`}
                     />
                   </div>
                   <div className={`flex-1 p-6 text-ink ${c.bg}`}>

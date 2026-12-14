@@ -41,17 +41,17 @@ export default function Hero() {
         <figure>
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl md:aspect-[16/10] lg:aspect-[5/6]">
             <Image
-              src="/images/hero.jpg"
-              alt="A photographer crouching to shoot a person posing against a sunlit warehouse wall in Wynwood."
+              src="/images/hero-outfit-shoot.jpg"
+              alt="A woman in a yellow mesh top and grey joggers posing outside a pizza shop while three phones photograph her outfit."
               fill
               priority
               sizes="(min-width: 1200px) 550px, (min-width: 1024px) 46vw, 100vw"
-              className="object-cover"
+              className="object-cover object-[center_40%]"
             />
           </div>
           <figcaption className="mt-4 max-w-[400px] text-xs leading-[1.45] text-muted">
-            Wynwood, 6:40 pm. Ana is shooting Leo’s new jacket against the warehouse wall. One hour,
-            $90, booked that afternoon.
+            Lunch break, 1:15 pm. Maya’s new fit, shot from three angles outside the pizza place. 30
+            minutes, $45, booked that morning.
           </figcaption>
         </figure>
       </Container>

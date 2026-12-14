@@ -6,22 +6,25 @@ import SectionLabel from "../ui/SectionLabel";
 const MODES = [
   {
     n: "01",
-    img: "shoot-dinner",
-    alt: "Friends laughing around a candlelit dinner table.",
+    img: "mode-for-me",
+    pos: "object-[center_35%]",
+    alt: "Three friends on a city street, photographed through the lens of a pair of sunglasses.",
     title: "For me",
     body: "They shoot it. You get edited photos the same night.",
   },
   {
     n: "02",
-    img: "creator-2",
-    alt: "A creator holding a gimbal-mounted phone to film.",
+    img: "mode-with-me",
+    pos: "object-[center_50%]",
+    alt: "A phone filming two DJs live while a branded cookie is held up to the camera.",
     title: "With me",
     body: "Make a Reel together. They direct, film and cut it.",
   },
   {
     n: "03",
-    img: "shoot-cafe",
-    alt: "Two people looking at a phone together over a beer.",
+    img: "mode-teach-me",
+    pos: "object-[center_40%]",
+    alt: "Two people photographing a brunch table from above on their own phones.",
     title: "Teach me",
     body: "Learn light, angles and editing on your own phone.",
   },
@@ -55,7 +58,7 @@ export default function Modes() {
                       alt={m.alt}
                       fill
                       sizes="(min-width: 1280px) 384px, (min-width: 1024px) 33vw, (min-width: 768px) 58vw, 100vw"
-                      className="object-cover"
+                      className={`object-cover ${m.pos}`}
                     />
                   </div>
                   <div className="mt-4 flex items-baseline gap-3">

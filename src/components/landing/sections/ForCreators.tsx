@@ -21,8 +21,8 @@ export default function ForCreators() {
           <div className="relative mx-auto h-[360px] w-[300px] min-[400px]:h-[420px] min-[400px]:w-[340px] md:h-[440px] md:w-[360px] lg:h-[540px] lg:w-[540px]">
             <div className="absolute left-0 top-0 h-[280px] w-[220px] overflow-hidden rounded-xl min-[400px]:h-[330px] min-[400px]:w-[250px] lg:h-[440px] lg:w-[320px]">
               <Image
-                src="/images/creator-4.jpg"
-                alt="A creator holding a camera up to their face"
+                src="/images/creator-camera-review.jpg"
+                alt="A creator checking a studio shot on the back of her camera."
                 fill
                 sizes="(min-width: 1024px) 320px, 250px"
                 className="object-cover"
@@ -30,11 +30,11 @@ export default function ForCreators() {
             </div>
             <div className="absolute bottom-0 right-0 h-[190px] w-[160px] overflow-hidden rounded-xl min-[400px]:h-[220px] min-[400px]:w-[180px] lg:h-[320px] lg:w-[260px]">
               <Image
-                src="/images/creator-3.jpg"
-                alt="A smiling creator writing in a notebook"
+                src="/images/creator-frame.jpg"
+                alt="A creator in a bucket hat framing the shot with her fingers."
                 fill
                 sizes="(min-width: 1024px) 260px, 180px"
-                className="object-cover"
+                className="object-cover object-[center_35%]"
               />
             </div>
             <motion.div

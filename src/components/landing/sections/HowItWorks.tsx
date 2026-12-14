@@ -29,11 +29,11 @@ export default function HowItWorks() {
           </h2>
           <div className="relative mt-8 aspect-[8/5] w-full max-w-[480px] overflow-hidden rounded-xl">
             <Image
-              src="/images/shoot-street.jpg"
-              alt="A creator filming a group on a warm street"
+              src="/images/how-group-steps.jpg"
+              alt="Four friends in matching streetwear posing together on the steps of a building."
               fill
               sizes="(min-width: 768px) 480px, 100vw"
-              className="object-cover"
+              className="object-cover object-[center_45%]"
             />
           </div>
         </Reveal>
