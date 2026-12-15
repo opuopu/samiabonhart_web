@@ -33,7 +33,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "5. Payments and fees",
-        "body": "Clients pay in the app. We hold the payment until the session is complete. After the Creator delivers, the Client has 48 hours to approve or raise an issue. If the Client does nothing, the payment is released automatically. Creators receive 90% of the session price and Makora keeps 10% as a service fee. Payouts normally arrive within 24 to 48 hours after release, depending on your bank and payment provider. Payments are processed by [payment provider, for example Stripe], whose terms also apply. Prices are shown in [currency] and may include taxes where required."
+        "body": "Clients pay in the app. We hold the payment until the session is complete. After the Creator delivers, the Client has 48 hours to approve or raise an issue. If the Client does nothing, the payment is released automatically. Creators receive 90% of the session price and Makora keeps 10% as a service fee. Payouts normally arrive within 24 to 48 hours after release, depending on your bank and payment provider. Payments are processed by Stripe, whose terms also apply. Prices are shown in US dollars (USD) and may include taxes where required."
       },
       {
         "heading": "6. Cancellations and refunds",
@@ -85,7 +85,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "18. Contact",
-        "body": "Questions: [support email]. Address: [company address]."
+        "body": "Questions: hello@getmakora.app. Address: [company address]."
       }
     ]
   },
@@ -95,7 +95,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
     "sections": [
       {
         "heading": "1. Information we collect",
-        "body": "Account details: name, email, password (stored securely), date of birth. Profile details: photo, bio, city, interests, portfolio, prices and availability. Identity verification for Creators: handled by our verification provider, [provider]. We keep only the result (verified or not), not images of your ID. Location: your approximate location, or the city you enter, to show nearby people and bookings. Payments: handled by [payment provider]. We do not store full card numbers. Booking and messages: bookings, in-app chat, reviews and check-in records. Device and usage data: device type, app version, crash and usage information, and notification settings."
+        "body": "Account details: name, email, password (stored securely), date of birth. Profile details: photo, bio, city, interests, portfolio, prices and availability. Identity verification for Creators: handled by our verification provider, Persona. We keep only the result (verified or not), not images of your ID. Location: your approximate location, or the city you enter, to show nearby people and bookings. Payments: handled by Stripe. We do not store full card numbers. Booking and messages: bookings, in-app chat, reviews and check-in records. Device and usage data: device type, app version, crash and usage information, and notification settings."
       },
       {
         "heading": "2. How we use it",
@@ -289,7 +289,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "Contact",
-        "body": "[support email]. Include your booking number."
+        "body": "hello@getmakora.app. Include your booking number."
       }
     ]
   }
