@@ -6,7 +6,6 @@ import Modes from "@/components/landing/sections/Modes";
 import Goals from "@/components/landing/sections/Goals";
 import HowItWorks from "@/components/landing/sections/HowItWorks";
 import ForCreators from "@/components/landing/sections/ForCreators";
-import CityFirst from "@/components/landing/sections/CityFirst";
 import HelpMoney from "@/components/landing/sections/HelpMoney";
 import HelpQuestions from "@/components/landing/sections/HelpQuestions";
 import MakoraPlus from "@/components/landing/sections/MakoraPlus";
@@ -24,7 +23,6 @@ export default function Home() {
         <HowItWorks />
         <MakoraPlus />
         <ForCreators />
-        <CityFirst />
         <HelpMoney />
         <HelpQuestions />
         <DownloadBand />

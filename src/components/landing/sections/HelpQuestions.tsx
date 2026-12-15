@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import Container from "../ui/Container";
 import Icon from "../ui/Icon";
 import Reveal from "../ui/Reveal";
 import SectionLabel from "../ui/SectionLabel";
-import { buttonClasses } from "../ui/Button";
 
 type QA = { q: string; a: string };
 type TabId = "create" | "creator";
@@ -112,41 +110,11 @@ export default function HelpQuestions() {
           <Reveal>
             <SectionLabel className="text-brand">Questions</SectionLabel>
             <h2 className="mt-4 font-serif text-[40px] leading-[1.1] text-ink md:text-[48px] lg:text-[56px]">
-              Ask us <em className="italic text-brand">anything.</em>
+              Common <em className="italic text-brand">questions.</em>
             </h2>
             <p className="mt-5 max-w-[420px] text-[17px] leading-relaxed text-muted">
-              These are the questions people asked us most while we built Makora. The answers
-              come from us, not a bot.
+              These are the questions people asked us most while we built Makora.
             </p>
-            <div className="mt-8 rounded-[28px] bg-blush p-5 md:p-5">
-              <div className="flex items-center gap-4">
-                <Image
-                  src="/images/creator-3.jpg"
-                  alt="The Makora founder"
-                  width={56}
-                  height={56}
-                  sizes="56px"
-                  className="size-14 shrink-0 rounded-full object-cover"
-                />
-                <div className="min-w-0">
-                  <h3 className="text-[16px] font-semibold text-ink">
-                    Still stuck? Ask the founder.
-                  </h3>
-                  <p className="mt-0.5 text-[13px] text-muted">
-                    DM @makora · usually replies the same day
-                  </p>
-                </div>
-              </div>
-              <a
-                href="https://instagram.com/makora"
-                target="_blank"
-                rel="noopener"
-                className={buttonClasses("primary", "mt-5 h-[42px] px-5")}
-              >
-                Message us on Instagram
-                <Icon name="arrow-right" size={16} />
-              </a>
-            </div>
           </Reveal>
 
           <Reveal delay={0.1} className="min-w-0">
@@ -244,6 +212,33 @@ export default function HelpQuestions() {
             )}
           </Reveal>
         </div>
+
+        <Reveal className="mt-10 md:mt-14">
+          <div className="rounded-[28px] bg-blush p-6 md:p-8">
+            <h3 className="font-serif text-[28px] leading-[1.2] text-ink md:text-[34px]">
+              Ask us anything.
+            </h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink md:text-[17px]">
+              Email{" "}
+              <a
+                href="mailto:hello@getmakora.app"
+                className="font-semibold text-brand underline underline-offset-4"
+              >
+                hello@getmakora.app
+              </a>{" "}
+              or message us on Instagram{" "}
+              <a
+                href="https://www.instagram.com/getmakora"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-brand underline underline-offset-4"
+              >
+                @getmakora
+              </a>
+              .
+            </p>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
