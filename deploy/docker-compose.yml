@@ -1,0 +1,16 @@
+# Production. The deploy workflow copies this file to /opt/makora/web/.
+# The server is managed by Ansible: Nginx and the makora-net network already exist there.
+name: makora-web
+
+services:
+  web:
+    image: ghcr.io/opuopu/makora-web:latest
+    container_name: makora-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+
+networks:
+  default:
+    name: makora-net
+    external: true

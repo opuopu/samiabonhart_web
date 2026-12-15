@@ -79,6 +79,21 @@ jobs:
           if [ -n "$VPS_HOST" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "VPS_HOST secret not set: skipping deploy"; fi
 
       - if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      # Only this app's compose file goes to the server, into its own folder.
+      - if: steps.check.outputs.ready == 'true'
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          source: deploy/docker-compose.yml
+          target: /opt/makora/web
+          strip_components: 1
+
+      - if: steps.check.outputs.ready == 'true'
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.VPS_HOST }}
@@ -87,7 +102,7 @@ jobs:
           port: ${{ secrets.VPS_PORT || 22 }}
           script: |
             set -e
-            cd /opt/makora
-            docker compose --profile web pull web
-            docker compose --profile web up -d web
+            cd /opt/makora/web
+            docker compose pull
+            docker compose up -d
             docker image prune -f
