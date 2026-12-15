@@ -29,7 +29,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "4. Bookings",
-        "body": "A booking begins when a Client sends a request and pays. The Creator has 12 hours to accept or decline. If the Creator declines or does not reply, the Client is refunded in full. Only one active booking per Client at a time. Times, prices and locations are agreed in the app."
+        "body": "A booking begins when a Client sends a request. Sending a request places a hold on the Client’s card, not a charge. The time the Creator has to accept or decline is shown on each request and depends on how soon the session starts, from 20 minutes to 12 hours. If the Creator declines or does not answer in time, the hold is released and the Client is not charged. Only one active booking per Client at a time. Times, prices and locations are agreed in the app."
       },
       {
         "heading": "5. Payments and fees",
@@ -199,7 +199,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "4. Accepting and doing jobs",
-        "body": "You have 12 hours to accept or decline a request. Once you accept you commit to the date, time and place. Use the check-in code to start the session in person. If you cannot attend, cancel as early as possible. Cancelling or not showing up may affect your rating, badge and account, and the Client receives a full refund."
+        "body": "The time you have to accept or decline a request is shown on each request and depends on how soon the session starts, from 20 minutes to 12 hours. Once you accept you commit to the date, time and place. Use the check-in code to start the session in person. If you cannot attend, cancel as early as possible. Cancelling or not showing up may affect your rating, badge and account, and the Client receives a full refund."
       },
       {
         "heading": "5. Delivering content and getting paid",
@@ -249,7 +249,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "Creator declines or does not reply",
-        "body": "If the Creator declines, or does not answer within 12 hours, you are refunded in full to your original payment method."
+        "body": "Sending a request places a hold on your card, not a charge. If the Creator declines, or does not answer in time (the time to answer is shown on each request and is from 20 minutes to 12 hours), the hold is released and you are not charged."
       },
       {
         "heading": "You cancel 48 hours or more before",

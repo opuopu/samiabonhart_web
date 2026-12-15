@@ -22,7 +22,7 @@ const steps: Step[] = [
   {
     time: "Thu 4:12 PM",
     title: "You send a request",
-    body: "Nothing is charged yet. Maya has 2 hours to reply.",
+    body: "Your card is held, not charged. Maya has 20 minutes to respond.",
     chip: "$0.00",
     chipNote: "charged",
     chipClass: "bg-sunken",

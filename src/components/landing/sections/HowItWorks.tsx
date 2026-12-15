@@ -10,7 +10,7 @@ const steps = [
   },
   {
     title: "Request a time",
-    body: "Choose a slot and a public meeting spot. They have 2 hours to accept, or you’re not charged.",
+    body: "Choose now or pick a time, and a public meeting spot. If the creator doesn’t accept in time, you’re not charged.",
   },
   {
     title: "Create together",
