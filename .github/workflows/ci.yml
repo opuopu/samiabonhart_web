@@ -1,12 +1,15 @@
 name: CI
 
-# Lint, type check, test and build on pull requests, pushes to stage, and when
-# called from deploy.yml (which runs on main).
+# On pushes and pull requests to stage, and called by deploy.yml before it builds an image.
 on:
-  pull_request:
   push:
     branches: [stage]
+  pull_request:
+    branches: [stage]
   workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   check:
@@ -24,3 +27,19 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_API_URL: http://localhost:5000/api/v1
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lockfile sources
+        run: npx --yes lockfile-lint@5.1.0 --path package-lock.json --type npm --allowed-hosts npm --validate-https
+      - name: Malware scan
+        run: node .github/scripts/malware-scan.mjs package-lock.json
+      - name: Install (scripts disabled)
+        run: npm ci --ignore-scripts
+      - name: Verify registry signatures and provenance
+        run: npm audit signatures

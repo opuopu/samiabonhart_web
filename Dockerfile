@@ -18,6 +18,8 @@ COPY . .
 RUN npm run build
 
 FROM node:22-alpine AS runner
+# Links the ghcr.io package to this repo so GITHUB_TOKEN can push to it.
+LABEL org.opencontainers.image.source="https://github.com/opuopu/samiabonhart_web"
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \

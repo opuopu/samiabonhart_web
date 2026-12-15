@@ -1,24 +1,30 @@
 name: Deploy
 
-# push to main -> CI -> build Docker image -> push to GitHub Container
-# Registry (ghcr.io) -> the VPS pulls the new image and restarts the web container.
+# push to main -> CI -> build the image -> push to ghcr.io -> the VPS pulls it and restarts.
 # Can also be started by hand from the Actions tab.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-web
   cancel-in-progress: false
 
+env:
+  IMAGE: ghcr.io/opuopu/makora-web
+  APP_DIR: /opt/makora/web
+
 jobs:
-  test:
+  ci:
     uses: ./.github/workflows/ci.yml
 
-  image:
+  build:
     name: Build and push image
-    needs: test
+    needs: ci
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,21 +32,21 @@ jobs:
     outputs:
       built: ${{ steps.check.outputs.ready }}
     steps:
-      # NEXT_PUBLIC_API_URL is inlined at build time. Until the repository variable
-      # exists (Settings > Secrets and variables > Actions > Variables), skip the image.
+      # NEXT_PUBLIC_API_URL is built into the site. Skip the image until the repo variable exists.
       - id: check
         env:
           API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
         run: |
-          if [ -n "$API_URL" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "::warning::NEXT_PUBLIC_API_URL variable not set: skipping image"; fi
+          url=$(echo "$API_URL" | xargs)
+          if [ -n "$url" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "api_url=$url" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::NEXT_PUBLIC_API_URL variable not set: skipping image and deploy"
+          fi
 
       - if: steps.check.outputs.ready == 'true'
         uses: actions/checkout@v4
-
-      # ghcr.io image names must be lowercase; must match deploy/docker-compose.yml (makora-*).
-      - if: steps.check.outputs.ready == 'true'
-        id: name
-        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/makora-web" >> "$GITHUB_OUTPUT"
 
       - if: steps.check.outputs.ready == 'true'
         uses: docker/setup-buildx-action@v3
@@ -58,46 +64,58 @@ jobs:
           context: .
           push: true
           build-args: |
-            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_API_URL=${{ steps.check.outputs.api_url }}
           tags: |
-            ${{ steps.name.outputs.image }}:latest
-            ${{ steps.name.outputs.image }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
   deploy:
     name: Deploy to VPS
-    needs: image
-    if: needs.image.outputs.built == 'true'
+    needs: build
+    if: needs.build.outputs.built == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: read
     steps:
-      # Until the VPS secrets exist the image is still built; only this step is skipped.
+      # Skip cleanly until the VPS secrets exist.
       - id: check
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
         run: |
-          if [ -n "$VPS_HOST" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "VPS_HOST secret not set: skipping deploy"; fi
+          if [ -n "$VPS_HOST" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "::warning::VPS_HOST secret not set: skipping deploy"; fi
 
       - if: steps.check.outputs.ready == 'true'
         uses: actions/checkout@v4
 
-      # Only this app's compose file goes to the server, into its own folder.
       - if: steps.check.outputs.ready == 'true'
-        uses: appleboy/scp-action@v1
+        name: Make the app folder
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: mkdir -p ${{ env.APP_DIR }}
+
+      # Only the compose file is copied. Env files on the server belong to Ansible.
+      - if: steps.check.outputs.ready == 'true'
+        name: Copy docker-compose.yml
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
           source: deploy/docker-compose.yml
-          target: /opt/makora/web
+          target: ${{ env.APP_DIR }}
           strip_components: 1
 
       - if: steps.check.outputs.ready == 'true'
-        uses: appleboy/ssh-action@v1
+        name: Pull and restart
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
@@ -105,9 +123,8 @@ jobs:
           port: ${{ secrets.VPS_PORT || 22 }}
           script: |
             set -e
-            cd /opt/makora/web
             # Short-lived job token, so the server needs no saved registry login.
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            cd ${{ env.APP_DIR }}
             docker compose pull
             docker compose up -d
-            docker image prune -f
