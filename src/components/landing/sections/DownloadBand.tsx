@@ -8,10 +8,10 @@ export default function DownloadBand() {
       <Container className="flex flex-col items-center text-center">
         <Reveal>
           <h2 className="mx-auto max-w-[800px] font-serif text-[36px] leading-[1.1] text-ink md:text-[56px] lg:text-[64px]">
-            Ready to <em className="text-brand">make?</em>
+            Make something good, <em className="text-brand">together.</em>
           </h2>
           <p className="mt-5 text-base text-ink md:text-lg">
-            Everyone starts somewhere. Start here. Free to download.
+            Book a creator near you, or turn your skills into income. Free to download.
           </p>
         </Reveal>
         <Reveal delay={0.1} className="mt-8">

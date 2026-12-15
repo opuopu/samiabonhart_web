@@ -214,7 +214,7 @@ export default function HelpQuestions() {
         </div>
 
         <Reveal className="mt-10 md:mt-14">
-          <div className="rounded-[28px] bg-blush p-6 md:p-8">
+          <div className="rounded-[28px] bg-sage p-6 md:p-8">
             <h3 className="font-serif text-[28px] leading-[1.2] text-ink md:text-[34px]">
               Ask us anything.
             </h3>
