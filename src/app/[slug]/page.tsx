@@ -32,10 +32,7 @@ export default async function LegalPage({ params }: Props) {
       <main className="bg-page py-12 md:py-20">
         <Container>
           <div className="max-w-[760px]">
-          <p className="inline-block rounded-full bg-blush px-3 py-1 text-xs font-medium text-ink">
-            Draft · under legal review
-          </p>
-          <h1 className="mt-5 font-serif text-[36px] leading-[1.1] text-ink md:text-[52px]">
+          <h1 className="font-serif text-[36px] leading-[1.1] text-ink md:text-[52px]">
             {page.title}
           </h1>
           {page.intro && <p className="mt-5 text-base leading-relaxed text-muted">{page.intro}</p>}
