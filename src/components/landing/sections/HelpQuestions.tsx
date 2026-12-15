@@ -62,7 +62,7 @@ const faq: Record<TabId, { open: QA[]; more: QA[] }> = {
     open: [
       {
         q: "Who can join?",
-        a: "Anyone with a phone and a photo ID. No follower minimum. You must be 18 or older to use Makora.",
+        a: "Anyone with a phone. No follower minimum. You must be 18 or older to use Makora.",
       },
       {
         q: "How do I get paid?",

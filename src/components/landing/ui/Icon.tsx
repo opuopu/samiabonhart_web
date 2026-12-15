@@ -50,6 +50,14 @@ const paths = {
       <path d="M12 7v5l3 2" />
     </>
   ),
+  card: (
+    <>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="M3 10h18" />
+    </>
+  ),
+  flag: <path d="M6 21V4h12l-3 4.5 3 4.5H6" />,
+  "chevron-down": <path d="M6 9l6 6 6-6" />,
   menu: <path d="M4 8h16M4 16h16" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
 } satisfies Record<string, ReactElement>;
