@@ -6,9 +6,9 @@ import SectionLabel from "../ui/SectionLabel";
 const MODES = [
   {
     n: "01",
-    img: "mode-for-me",
-    pos: "object-[center_35%]",
-    alt: "Three friends on a city street, photographed through the lens of a pair of sunglasses.",
+    img: "mode-for-me-kitchen",
+    pos: "object-[20%_center]",
+    alt: "A creator filming two smiling friends dancing in a kitchen.",
     title: "For me",
     body: "They shoot it. You get edited photos the same night.",
   },
@@ -22,9 +22,9 @@ const MODES = [
   },
   {
     n: "03",
-    img: "mode-teach-me",
-    pos: "object-[center_40%]",
-    alt: "Two people photographing a brunch table from above on their own phones.",
+    img: "mode-teach-me-ring-light",
+    pos: "object-[90%_center]",
+    alt: "A man setting up a shot of himself on a phone mounted in a ring light.",
     title: "Teach me",
     body: "Learn light, angles and editing on your own phone.",
   },
