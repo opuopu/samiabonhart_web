@@ -1,21 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import AudienceTabs, { type Audience } from "../ui/AudienceTabs";
 import Container from "../ui/Container";
 import Icon from "../ui/Icon";
 import Reveal from "../ui/Reveal";
 import SectionLabel from "../ui/SectionLabel";
 
 type QA = { q: string; a: string };
-type TabId = "create" | "creator";
 
-const tabs: { id: TabId; label: string }[] = [
-  { id: "create", label: "I want to create" },
-  { id: "creator", label: "I’m a creator" },
-];
-
-const faq: Record<TabId, { open: QA[]; more: QA[] }> = {
+const faq: Record<Audience, { open: QA[]; more: QA[] }> = {
   create: {
     open: [
       {
@@ -118,8 +113,8 @@ function Logo() {
 }
 
 export default function HelpQuestions() {
-  const [tab, setTab] = useState<TabId>("create");
-  const [added, setAdded] = useState<Record<TabId, QA[]>>({ create: [], creator: [] });
+  const [tab, setTab] = useState<Audience>("creator");
+  const [added, setAdded] = useState<Record<Audience, QA[]>>({ create: [], creator: [] });
 
   const thread = [...faq[tab].open, ...added[tab]];
   const remaining = faq[tab].more.filter((m) => !added[tab].includes(m));
@@ -145,38 +140,7 @@ export default function HelpQuestions() {
           </Reveal>
 
           <Reveal delay={0.1} className="min-w-0">
-            <LayoutGroup>
-              <div
-                role="tablist"
-                aria-label="Question audience"
-                className="inline-flex rounded-full bg-sunken p-1"
-              >
-                {tabs.map((t) => {
-                  const active = tab === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setTab(t.id)}
-                      className={`relative h-10 cursor-pointer rounded-full px-4 text-[13px] font-semibold transition-colors sm:px-5 ${
-                        active ? "text-ink" : "text-muted hover:text-ink"
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="faq-pill"
-                          className="absolute inset-0 rounded-full bg-surface shadow-sm"
-                          transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                        />
-                      )}
-                      <span className="relative">{t.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </LayoutGroup>
+            <AudienceTabs label="Question audience" value={tab} onChange={setTab} />
 
             <div
               role="log"

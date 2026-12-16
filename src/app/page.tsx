@@ -1,7 +1,7 @@
 import Nav from "@/components/landing/Nav";
 import Footer from "@/components/landing/Footer";
 import Hero from "@/components/landing/sections/Hero";
-import Problems from "@/components/landing/sections/Problems";
+import FindCreator from "@/components/landing/sections/FindCreator";
 import Modes from "@/components/landing/sections/Modes";
 import Goals from "@/components/landing/sections/Goals";
 import HowItWorks from "@/components/landing/sections/HowItWorks";
@@ -18,10 +18,10 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Problems />
-        <Modes />
         <ForCreators />
         <EarningsCalculator />
+        <FindCreator />
+        <Modes />
         <Goals />
         <HowItWorks />
         <HelpMoney />

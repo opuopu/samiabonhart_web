@@ -9,8 +9,9 @@ import Icon from "./ui/Icon";
 import { buttonClasses } from "./ui/Button";
 
 const links = [
-  { href: "/#how", label: "How it works" },
   { href: "/#creators", label: "For creators" },
+  { href: "/#find", label: "Find a creator" },
+  { href: "/#how", label: "How it works" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -31,7 +32,7 @@ export default function Nav() {
             className="h-[18px] w-auto md:h-5"
           />
         </Link>
-        <nav className="hidden items-center gap-10 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 md:flex lg:gap-10" aria-label="Main">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="text-[15px] text-ink hover:text-brand">
               {l.label}
