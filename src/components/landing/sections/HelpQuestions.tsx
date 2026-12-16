@@ -45,6 +45,10 @@ const faq: Record<TabId, { open: QA[]; more: QA[] }> = {
         a: "Your payment, chat and refunds are only protected when you book and talk through Makora. Phone numbers and outside links are hidden for that reason.",
       },
       {
+        q: "Can I book a creator while traveling?",
+        a: "Yes. Makora shows creators near where you are. With Makora Plus you can also see creators in other cities and message them before your trip.",
+      },
+      {
         q: "Can creators teach me?",
         a: "Yes. Pick “Teach me” and learn light, angles and editing on your own phone.",
       },
@@ -65,12 +69,35 @@ const faq: Record<TabId, { open: QA[]; more: QA[] }> = {
         a: "Anyone with a phone. No follower minimum. You must be 18 or older to use Makora.",
       },
       {
-        q: "How do I get paid?",
-        a: "You keep 90%. Money is released when the client approves or after 48 hours, and reaches your bank in 24–48 hours.",
+        q: "Do I need a large following?",
+        a: "No. There is no minimum follower count. People book you for your work, your rates and your availability.",
       },
     ],
     more: [
-      { q: "Can I set my own prices?", a: "Yes, your prices, your hours." },
+      {
+        q: "Do I need professional camera equipment?",
+        a: "No. You can start with your phone. Your profile shows what you can make with the gear you have.",
+      },
+      {
+        q: "Can I set my own rates?",
+        a: "Yes. You set your own rates and hours. The minimum is $15 per offer.",
+      },
+      {
+        q: "How much of my earnings do I keep?",
+        a: "You keep 90% of the session price. Makora keeps a 10% service fee, and payment processing costs are covered by us.",
+      },
+      {
+        q: "How and when do I get paid?",
+        a: "Payment is released when the client approves, or automatically after 48 hours. It usually reaches your bank 24 to 48 hours after that.",
+      },
+      {
+        q: "Do I need Makora Plus to earn?",
+        a: "No. You can take bookings and get paid on the free plan. Makora Plus is an optional upgrade.",
+      },
+      {
+        q: "Can I offer services in different cities?",
+        a: "You choose how far you’ll travel for bookings from the city on your profile. If you’re based somewhere else for a while, update your city in the app.",
+      },
       {
         q: "Do I need to verify my ID?",
         a: "Yes, once. A quick ID + selfie video check gives you the blue check. Until then your profile stays hidden and you can’t take bookings.",

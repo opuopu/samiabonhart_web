@@ -6,6 +6,7 @@ import Modes from "@/components/landing/sections/Modes";
 import Goals from "@/components/landing/sections/Goals";
 import HowItWorks from "@/components/landing/sections/HowItWorks";
 import ForCreators from "@/components/landing/sections/ForCreators";
+import EarningsCalculator from "@/components/landing/sections/EarningsCalculator";
 import HelpMoney from "@/components/landing/sections/HelpMoney";
 import HelpQuestions from "@/components/landing/sections/HelpQuestions";
 import MakoraPlus from "@/components/landing/sections/MakoraPlus";
@@ -19,11 +20,12 @@ export default function Home() {
         <Hero />
         <Problems />
         <Modes />
+        <ForCreators />
+        <EarningsCalculator />
         <Goals />
         <HowItWorks />
-        <MakoraPlus />
-        <ForCreators />
         <HelpMoney />
+        <MakoraPlus />
         <HelpQuestions />
         <DownloadBand />
       </main>

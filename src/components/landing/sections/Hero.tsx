@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { creatorSignupHref, findCreatorHref } from "@/lib/cta";
 import Reveal from "../ui/Reveal";
 import Container from "../ui/Container";
 import Icon from "../ui/Icon";
@@ -12,30 +13,36 @@ export default function Hero() {
         <div className="lg:py-10">
           <Reveal>
             <h1 className="font-serif text-[34px] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[52px] lg:text-[56px] xl:text-[72px] xl:leading-none">
-              A creator down the street,{" "}
-              <em className="text-brand">not a studio across town.</em>
+              Monetize your skillset, <em className="text-brand">not your influence.</em>
             </h1>
+            <p className="mt-5 font-serif text-[20px] leading-snug text-brand md:text-[26px]">
+              Make content. Make connections. Make money.
+            </p>
+            <p className="mt-3 max-w-[520px] text-[17px] leading-normal text-muted">
+              Discover talented creators near you or turn your own creative skills into paid
+              opportunities.
+            </p>
           </Reveal>
-          <Reveal delay={0.1} className="mt-8 md:mt-12">
+          <Reveal delay={0.1} className="mt-7 max-w-[520px]">
+            <div className="flex flex-wrap gap-3">
+              <a href={creatorSignupHref} className={buttonClasses("primary")}>
+                Become a Creator
+                <Icon name="arrow-right" size={18} />
+              </a>
+              <a href={findCreatorHref} className={buttonClasses("light", "border border-stone")}>
+                Find a Creator
+              </a>
+            </div>
+            <p className="mt-4 text-[13px] text-muted">
+              Free to join. Set your own rates. Keep 90%.
+            </p>
+          </Reveal>
+          <Reveal delay={0.2} className="mt-8 border-t border-stone pt-6">
             <p className="text-xs font-medium text-muted">Say what you need</p>
             <div className="mt-2">
               <RequestSentence />
             </div>
             <p className="mt-2 text-[13px] text-muted">Tap an underlined word to change it.</p>
-          </Reveal>
-          <Reveal delay={0.2} className="mt-8 max-w-[520px]">
-            <div className="flex flex-wrap gap-3">
-              <a href="#download" className={buttonClasses("primary")}>
-                Get Makora
-                <Icon name="arrow-right" size={18} />
-              </a>
-              <a href="#how" className={buttonClasses("light", "border border-stone")}>
-                See how it works
-              </a>
-            </div>
-            <p className="mt-4 text-[13px] text-muted">
-              Free to download · iPhone and Android · Creators, you can sign up too
-            </p>
           </Reveal>
         </div>
         <figure>

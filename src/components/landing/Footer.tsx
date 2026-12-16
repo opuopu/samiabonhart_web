@@ -35,7 +35,10 @@ export default function Footer() {
               height={96}
               className="h-5 w-auto"
             />
-            <p className="mt-5 text-[15px] leading-[1.5] text-cream">
+            <p className="mt-5 font-serif text-[20px] leading-tight text-cream">
+              Make content. Together.
+            </p>
+            <p className="mt-3 text-[15px] leading-[1.5] text-cream">
               Need someone to take your pic tonight? Creators near you can shoot it, film it, or
               teach you how.
             </p>

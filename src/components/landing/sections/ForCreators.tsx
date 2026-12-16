@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import { creatorSignupHref } from "@/lib/cta";
 import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import SectionLabel from "../ui/SectionLabel";
@@ -11,6 +12,14 @@ const stats = [
   { value: "90%", label: "yours, always" },
   { value: "24–48h", label: "to your bank" },
   { value: "$0", label: "to join" },
+];
+
+const benefits = [
+  "Keep 90% of your earnings.",
+  "Free to join.",
+  "Set your own rates.",
+  "Choose your own availability.",
+  "No minimum follower count.",
 ];
 
 export default function ForCreators() {
@@ -53,16 +62,21 @@ export default function ForCreators() {
         <Reveal delay={0.1}>
           <SectionLabel className="text-lime">For creators</SectionLabel>
           <h2 className="mt-4 font-serif text-[34px] leading-[1.1] text-cream md:text-[40px] lg:text-[48px]">
-            Keep 90% of every session. <em className="text-marigold">Get paid in 48 hours.</em>
+            Your creativity <em className="text-marigold">has value.</em>
           </h2>
           <p className="mt-5 max-w-[580px] text-base leading-relaxed text-cream lg:text-lg">
-            Set your own prices and hours. Turn on “available now” when you’re free and clients
-            nearby can book you on the spot. No follower minimum.
+            Turn what you’re already good at into something you get paid for. Set your own rates,
+            choose your availability and connect with people looking for your creative talent.
           </p>
-          <p className="mt-4 max-w-[580px] text-base leading-relaxed text-cream lg:text-lg">
-            Show your work. Add up to 6 photos or videos for free. Add more with Plus.
-          </p>
-          <p className="mt-4 max-w-[580px] text-base leading-relaxed text-cream lg:text-lg">
+          <ul className="mt-6 grid max-w-[580px] gap-x-6 gap-y-3 sm:grid-cols-2">
+            {benefits.map((b) => (
+              <li key={b} className="flex items-start gap-3 text-base text-cream">
+                <Icon name="check" size={18} strokeWidth={2.5} className="mt-1 shrink-0 text-lime" />
+                {b}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-[580px] text-[15px] leading-relaxed text-cream/80">
             Creator spots open by invite. Have a creator code? Enter it in the app. No code yet?
             Request access in the app and we’ll get back to you.
           </p>
@@ -75,10 +89,10 @@ export default function ForCreators() {
             ))}
           </dl>
           <a
-            href="#download"
+            href={creatorSignupHref}
             className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-marigold px-6 text-[15px] font-semibold text-ink transition-colors hover:bg-cream"
           >
-            Get Makora as a creator
+            Start Earning With Makora
             <Icon name="arrow-right" size={18} />
           </a>
         </Reveal>

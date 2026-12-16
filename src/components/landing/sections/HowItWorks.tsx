@@ -3,18 +3,40 @@ import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import SectionLabel from "../ui/SectionLabel";
 
-const steps = [
+const journeys = [
   {
-    title: "Pick a goal and a creator",
-    body: "See real work, reviews, distance and the price before you tap. Everyone is ID-verified.",
+    title: "For customers",
+    steps: [
+      {
+        title: "Discover local creators",
+        body: "See real work, reviews, distance and the price before you tap. Everyone is ID-verified.",
+      },
+      {
+        title: "Choose your experience",
+        body: "For me, with me or teach me. Choose now or pick a time, and a public meeting spot.",
+      },
+      {
+        title: "Book, connect and create",
+        body: "If the creator doesn’t accept in time, you’re not charged. Meet, create, then approve the work.",
+      },
+    ],
   },
   {
-    title: "Request a time",
-    body: "Choose now or pick a time, and a public meeting spot. If the creator doesn’t accept in time, you’re not charged.",
-  },
-  {
-    title: "Create together",
-    body: "Meet, shoot, learn. Approve the photos and the creator gets paid. 90% goes to them.",
+    title: "For creators",
+    steps: [
+      {
+        title: "Create your profile",
+        body: "It’s free to join. Tell people who you are and what you make.",
+      },
+      {
+        title: "Showcase your skills and set your rates",
+        body: "Add your best work. You choose your prices and your hours.",
+      },
+      {
+        title: "Accept bookings, create and get paid",
+        body: "Payment is released when the client approves, or after 48 hours. 90% goes to you.",
+      },
+    ],
   },
 ];
 
@@ -22,7 +44,7 @@ export default function HowItWorks() {
   return (
     <section id="how" className="bg-surface py-16 md:py-24">
       <Container className="grid gap-10 md:grid-cols-2 md:gap-12 lg:gap-24">
-        <Reveal>
+        <Reveal className="md:sticky md:top-[120px] md:self-start">
           <SectionLabel className="text-brand">How it works</SectionLabel>
           <h2 className="mt-4 font-serif text-[34px] leading-[1.1] text-ink md:text-[40px] lg:text-[48px]">
             Booked in minutes, <em className="text-brand">made in an hour.</em>
@@ -37,25 +59,32 @@ export default function HowItWorks() {
             />
           </div>
         </Reveal>
-        <ol className="border-t border-stone">
-          {steps.map((s, i) => (
-            <li key={s.title} className="border-b border-stone py-6 md:py-8">
-              <Reveal delay={i * 0.08} className="flex gap-5 md:gap-8">
-                <span className="w-8 shrink-0 font-serif text-[40px] leading-none text-brand">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="font-serif text-[22px] leading-tight text-ink md:text-[24px]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted md:text-base">
-                    {s.body}
-                  </p>
-                </div>
-              </Reveal>
-            </li>
+        <div className="grid gap-12">
+          {journeys.map((j) => (
+            <div key={j.title}>
+              <h3 className="pb-4 text-[15px] font-semibold text-brand">{j.title}</h3>
+              <ol className="border-t border-stone">
+                {j.steps.map((s, i) => (
+                  <li key={s.title} className="border-b border-stone py-6">
+                    <Reveal delay={i * 0.08} className="flex gap-5 md:gap-8">
+                      <span className="w-8 shrink-0 font-serif text-[40px] leading-none text-brand">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <h4 className="font-serif text-[22px] leading-tight text-ink md:text-[24px]">
+                          {s.title}
+                        </h4>
+                        <p className="mt-2 text-[15px] leading-relaxed text-muted md:text-base">
+                          {s.body}
+                        </p>
+                      </div>
+                    </Reveal>
+                  </li>
+                ))}
+              </ol>
+            </div>
           ))}
-        </ol>
+        </div>
       </Container>
     </section>
   );

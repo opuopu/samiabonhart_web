@@ -21,11 +21,18 @@ export default function MakoraPlus() {
           <Reveal>
             <SectionLabel className="text-brand">Makora Plus</SectionLabel>
             <h2 className="mt-4 font-serif text-[40px] leading-[1.1] text-ink md:text-[48px] lg:text-[56px]">
-              Broaden your <em className="text-brand">reach.</em>
+              Take your Makora experience <em className="text-brand">further.</em>
             </h2>
-            <p className="mt-5 max-w-[480px] text-[17px] leading-relaxed text-muted">
-              Makora Plus is an optional upgrade that opens up the whole app.
-            </p>
+            <div className="mt-5 max-w-[560px] space-y-3 text-[17px] leading-relaxed text-muted">
+              <p>
+                Connect with your creative community, unlock exclusive creator meetups and enjoy
+                additional benefits with Makora Plus.
+              </p>
+              <p>
+                Makora is free to join. Upgrade your experience whenever you’re ready. You don’t
+                need Plus to earn as a creator.
+              </p>
+            </div>
           </Reveal>
           <Reveal delay={0.1} className="mt-8">
             <div className="rounded-[28px] bg-surface p-6 shadow-[0_8px_30px_rgba(29,25,22,0.06)] md:p-8">

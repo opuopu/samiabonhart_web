@@ -1,5 +1,5 @@
-// Draft legal text from the client's prototype (makora-demo.html, v9).
-// Copied word for word. Placeholders in [brackets] are for the client's lawyer.
+// Legal text from the client's prototype (makora-demo.html, v9), with the client's answers of 2026-12-16 added.
+// Still needed from the client: the company address (Terms 18, Privacy 10).
 // To swap in the lawyer's final text: replace the title, intro and sections of a page below.
 // The URL of each page is its key (/terms, /privacy, /guidelines, /creator-terms, /refunds).
 export type LegalSlug = "terms" | "privacy" | "guidelines" | "creator-terms" | "refunds";
@@ -13,7 +13,7 @@ export type LegalPage = {
 export const legalPages: Record<LegalSlug, LegalPage> = {
   "terms": {
     "title": "Terms of Service",
-    "intro": "Last updated: [date]. These terms are a contract between you and [Company legal name] (\"Makora\", \"we\", \"us\"). Please read them carefully.",
+    "intro": "Last updated: December 2026. These terms are a contract between you and Makora Inc., a Delaware corporation (\"Makora\", \"we\", \"us\"). Please read them carefully.",
     "sections": [
       {
         "heading": "1. What Makora is",
@@ -37,7 +37,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "6. Cancellations and refunds",
-        "body": "Our Refund Policy forms part of these terms. In summary: if a Client cancels 48 hours or more before the session, the Client receives credit minus the 10% service charge. If a Client cancels under 48 hours before, the Client receives 50% back and the Creator keeps 50%. Once a session has started it cannot be cancelled. If a Creator cancels or does not show up, the Client is refunded in full."
+        "body": "Our Refund Policy forms part of these terms. In summary: if a Client cancels 48 hours or more before the session, the Client receives credit minus the 10% service charge. If a Client cancels under 48 hours before, the Client receives 50% back and the Creator keeps 50%. Once a session has started it cannot be cancelled. If a Creator cancels or does not show up, the Client is refunded in full. If a Client does not show up, the Client is not refunded and the Creator is paid in full, less the 10% service fee."
       },
       {
         "heading": "7. Check-in code",
@@ -48,8 +48,8 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
         "body": "You agree not to arrange, take or pay for sessions outside Makora that you found through Makora, and not to share phone numbers, emails, social handles, links or payment details in chat, bios, notes or names. Doing so may void protections (including refunds and dispute help), and we may suspend or remove your account."
       },
       {
-        "heading": "9. Content and ownership",
-        "body": "Creators own the content they create. When a Client pays for a session, the Creator gives the Client a licence to use the delivered content as set out in the Creator Agreement. Creators may show their work in their portfolio unless the Client opted out at booking. You are responsible for the content you upload and confirm you have the rights to it. You give us a licence to host, display and promote your profile and portfolio inside and for the app."
+        "heading": "9. Content ownership and licence",
+        "body": "Your content stays yours. For content created in a \"Make it for me\" booking, the Creator gives the Client the right to use the finished content for the purposes agreed in the booking (for example posting it on the platforms named in the request), and the Client gets full ownership once the booking is paid. A Creator may show the content in their portfolio only if the Client allows it in the booking, and the Client can change that choice later.\n\nFor \"Make it with me\" and \"Teach me\" bookings, each person keeps ownership of what they create themselves. If you appear in someone else's content, you give them permission to use it for the purpose agreed in the booking.\n\nYou give Makora a non-exclusive, worldwide, royalty-free licence to host, show and promote the profile photos, portfolio items and other content you upload, inside the app and on our website and social channels. You can end this by removing the content, except where it has already been shared with others or we must keep a copy by law.\n\nYou are responsible for the content you upload and confirm you have the rights to it."
       },
       {
         "heading": "10. Safety",
@@ -73,11 +73,11 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "15. Limits on our liability",
-        "body": "To the extent the law allows, we are not liable for indirect or consequential losses, or for harm arising from a meet-up between users. Our total liability for any claim is limited to the fees you paid to us in the 12 months before the claim, or [amount], whichever is greater. Nothing here limits liability that cannot be limited by law."
+        "body": "Makora is a marketplace that connects Clients and Creators. Creators are independent and are not employees of Makora. To the fullest extent the law allows, Makora Inc. is not liable for indirect, incidental or consequential damages, or for what Creators or Clients do or fail to do. Our total liability to you for any claim related to Makora is limited to the greater of (a) the fees you paid to Makora in the 12 months before the claim and (b) US$100. This does not limit liability that cannot be limited by law."
       },
       {
         "heading": "16. Disputes and governing law",
-        "body": "These terms are governed by the laws of [jurisdiction]. Before bringing a claim, please contact us so we can try to resolve it. [Lawyer to decide: courts of [place] OR binding arbitration with class-action waiver.]"
+        "body": "Before bringing a claim, please contact us so we can try to resolve it. These Terms are governed by the laws of the State of Delaware, without regard to its conflict of law rules. Any dispute that is not resolved informally will be brought in the state or federal courts located in Delaware, and you and Makora Inc. agree to the jurisdiction of those courts. Nothing here limits any rights you have under mandatory consumer protection laws where you live."
       },
       {
         "heading": "17. Changes",
@@ -85,13 +85,13 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "18. Contact",
-        "body": "Questions: hello@getmakora.app. Address: [company address]."
+        "body": "Makora Inc. Questions: hello@getmakora.app."
       }
     ]
   },
   "privacy": {
     "title": "Privacy Policy",
-    "intro": "Last updated: [date]. This explains what information [Company legal name] collects, how we use it and your choices.",
+    "intro": "Last updated: December 2026. This explains what information Makora Inc. collects, how we use it and your choices.",
     "sections": [
       {
         "heading": "1. Information we collect",
@@ -111,11 +111,11 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "5. How long we keep it",
-        "body": "We keep information while your account is active and for as long as needed for legal, tax, safety and dispute purposes. Booking and payment records are kept for [period]. When you delete your account we delete or anonymise your information, except what we must keep."
+        "body": "We keep booking, payment and payout records for 7 years after the booking, because tax and financial rules require it. Messages and booking details are kept for 2 years. ID photos and ID checks are handled by Persona and kept only as long as needed to verify you and meet legal requirements. When you delete your account, we delete or anonymise your personal information, except records we must keep by law, which we keep only for the required time."
       },
       {
         "heading": "6. Your rights and choices",
-        "body": "Depending on where you live you may have rights to access, correct, delete or export your information, to object to or limit some uses, and to withdraw consent. You can manage most of this in the app (Privacy settings) or by contacting us at [privacy email]. You may also complain to your local data protection authority."
+        "body": "Depending on where you live you may have rights to access, correct, delete or export your information, to object to or limit some uses, and to withdraw consent. You can manage most of this in the app (Privacy settings) or by contacting us at hello@getmakora.app. You may also complain to your local data protection authority."
       },
       {
         "heading": "7. Children",
@@ -126,12 +126,12 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
         "body": "We use industry-standard safeguards, including encryption in transit. No system is perfectly secure. Keep your password private and contact us if you think your account has been accessed by someone else."
       },
       {
-        "heading": "9. International transfers",
-        "body": "Your information may be processed in countries other than where you live. Where required, we use legal safeguards for those transfers. [Lawyer to confirm for launch country.]"
+        "heading": "9. International data transfers",
+        "body": "Makora is operated from the United States. If you use Makora from another country, your information will be transferred to, stored and processed in the United States and in other countries where our service providers operate. We use providers such as Stripe (payments) and Persona (identity checks). Where the law requires it, we use approved safeguards for these transfers, such as standard contractual clauses. By using Makora you understand that your information may be handled in these countries."
       },
       {
         "heading": "10. Changes and contact",
-        "body": "We may update this policy and will notify you of material changes. Contact: [privacy email], [company address]."
+        "body": "We may update this policy and will notify you of material changes. Contact: Makora Inc., hello@getmakora.app."
       }
     ]
   },
@@ -183,11 +183,11 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
   },
   "creator-terms": {
     "title": "Creator Agreement",
-    "intro": "Last updated: [date]. This agreement applies to you when you use Makora as a Creator, in addition to the Terms of Service.",
+    "intro": "Last updated: December 2026. This agreement applies to you when you use Makora as a Creator, in addition to the Terms of Service.",
     "sections": [
       {
         "heading": "1. Independent creator",
-        "body": "You are an independent creator, not an employee, partner or agent of [Company legal name]. You decide your prices, availability and how you do your work, within our rules. You are responsible for your own equipment, insurance, taxes, permits and any licences needed for your work."
+        "body": "You are an independent creator, not an employee, partner or agent of Makora Inc. You decide your prices, availability and how you do your work, within our rules. You are responsible for your own equipment, insurance, taxes, permits and any licences needed for your work."
       },
       {
         "heading": "2. Getting started",
@@ -207,11 +207,11 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "6. Cancellation by clients",
-        "body": "If a Client cancels 48 hours or more before the session, you receive no payment. If a Client cancels under 48 hours before, you keep 50% of the session price (less the service fee). If a Client does not show up, [lawyer to confirm: treat as under-48-hour cancellation]."
+        "body": "If a Client cancels 48 hours or more before the session, you receive no payment. If a Client cancels under 48 hours before, you keep 50% of the session price (less the service fee). If a Client does not show up, or does not give you the 4-digit start code within 15 minutes of the session start time while you are at the agreed place, you can mark the session as a client no-show in the app. The Client is not refunded, and you are paid in full for the booking (less Makora's 10% fee)."
       },
       {
-        "heading": "7. Your content and the Client's licence",
-        "body": "You own the content you create. When the Client's payment is released, you give the Client a non-exclusive, [perpetual / worldwide] licence to use the delivered content for [personal and business social media and marketing]. You may keep a copy and show the work in your portfolio unless the Client opted out at booking. You promise you own or have rights to everything you deliver, and that it does not infringe anyone's rights."
+        "heading": "7. Content ownership and licence",
+        "body": "For content created in a \"Make it for me\" booking, you give the Client the right to use the finished content for the purposes agreed in the booking, and the Client gets full ownership once the booking is paid. You may show the content in your portfolio only if the Client allows it in the booking, and the Client can change that choice later. For \"Make it with me\" and \"Teach me\" bookings, each person keeps ownership of what they create themselves. Section 9 of the Terms of Service also applies. You promise you own or have rights to everything you deliver, and that it does not infringe anyone's rights."
       },
       {
         "heading": "8. People you film",
@@ -241,7 +241,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
   },
   "refunds": {
     "title": "Refund Policy",
-    "intro": "Last updated: [date]. How cancellations, refunds and payment releases work. The Terms of Service also apply.",
+    "intro": "Last updated: December 2026. How cancellations, refunds and payment releases work. The Terms of Service also apply.",
     "sections": [
       {
         "heading": "How your money is handled",
@@ -249,7 +249,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "Creator declines or does not reply",
-        "body": "Sending a request places a hold on your card, not a charge. If the Creator declines, or does not answer in time (the time to answer is shown on each request and is from 20 minutes to 12 hours), the hold is released and you are not charged."
+        "body": "Sending a request places a hold on your card, not a charge. If the Creator declines, or does not answer in time (the time to answer is shown on each request and is from 20 minutes to 12 hours), the hold is released straight away and you are not charged. Some banks take a few days to stop showing the hold."
       },
       {
         "heading": "You cancel 48 hours or more before",
@@ -268,6 +268,10 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
         "body": "You are refunded in full. We may also give you a small credit as a goodwill gesture, at our choice."
       },
       {
+        "heading": "You do not show up",
+        "body": "If you do not show up, or do not give the Creator the 4-digit start code within 15 minutes of the session start time while the Creator is at the agreed place, the Creator can mark the session as a client no-show in the app. You are not refunded, and the Creator is paid in full for the booking (less Makora's 10% fee)."
+      },
+      {
         "heading": "Problems with the content",
         "body": "After delivery you have 48 hours to approve or report an issue. If you report an issue, payment stays on hold while we review the chat, check-in and delivery records. We may refund fully, partly or release payment to the Creator. Our decision is based on the evidence. Content that has been delivered and not reported within 48 hours is treated as accepted."
       },
@@ -281,7 +285,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "How and when refunds arrive",
-        "body": "Refunds go back to the original payment method and usually take [5 to 10] business days to show, depending on your bank. Credit appears in your account straight away."
+        "body": "Refunds of payments already charged go back to the original payment method and take 5 to 10 business days to show, depending on your bank. Credit appears in your account straight away."
       },
       {
         "heading": "Chargebacks",

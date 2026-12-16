@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Makora. Book a local content creator.";
+export const alt = "Makora. Find local creators. Get paid to create.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,11 +30,11 @@ export default async function Image() {
       >
         <div style={{ fontSize: 44, color: champagne }}>Makora</div>
         <div style={{ fontSize: 88, lineHeight: 1.1, display: "flex", flexDirection: "column" }}>
-          <span>Book a local</span>
-          <span>content creator.</span>
+          <span>Find local creators.</span>
+          <span>Get paid to create.</span>
         </div>
         <div style={{ fontSize: 32, color: cream, opacity: 0.85 }}>
-          Shoot it, film it, or learn how. Near you, tonight.
+          Make content. Together.
         </div>
       </div>
     ),
