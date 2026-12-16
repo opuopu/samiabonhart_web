@@ -2,6 +2,7 @@ import Image from "next/image";
 import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import SectionLabel from "../ui/SectionLabel";
+import RequestSentence from "./hero/RequestSentence";
 
 const CARDS = [
   {
@@ -33,15 +34,39 @@ const CARDS = [
   },
 ];
 
-export default function Problems() {
+export default function FindCreator() {
   return (
-    <section id="problems" className="bg-page py-16 md:py-20 lg:py-[100px]">
+    <section id="find" className="bg-page py-16 md:py-20 lg:py-[100px]">
       <Container>
-        <Reveal>
+        <SectionLabel className="text-brand">Find a creator</SectionLabel>
+        <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-center lg:gap-14">
+          <Reveal>
+            <p className="text-xs font-medium text-muted">Say what you need</p>
+            <div className="mt-2">
+              <RequestSentence />
+            </div>
+            <p className="mt-2 text-[13px] text-muted">Tap an underlined word to change it.</p>
+          </Reveal>
+          <figure>
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl md:aspect-[16/10] lg:aspect-[5/6]">
+              <Image
+                src="/images/hero-outfit-shoot.jpg"
+                alt="A woman in a yellow mesh top and grey joggers posing outside a pizza shop while three phones photograph her outfit."
+                fill
+                sizes="(min-width: 1200px) 550px, (min-width: 1024px) 46vw, 100vw"
+                className="object-cover object-[center_40%]"
+              />
+            </div>
+            <figcaption className="mt-4 max-w-[400px] text-xs leading-[1.45] text-muted">
+              Lunch break, 1:15 pm. Maya’s new fit, shot from three angles outside the pizza place. 30
+              minutes, $45, booked that morning.
+            </figcaption>
+          </figure>
+        </div>
+        <Reveal className="mt-14 lg:mt-20">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div>
-              <SectionLabel className="text-brand">We’ve all been there</SectionLabel>
-              <h2 className="mt-3 font-serif text-[34px] leading-[1.1] tracking-[-0.015em] text-ink md:text-[44px] lg:text-[52px] lg:leading-[1.05] lg:tracking-[-0.02em]">
+              <h2 className="font-serif text-[34px] leading-[1.1] tracking-[-0.015em] text-ink md:text-[44px] lg:text-[52px] lg:leading-[1.05] lg:tracking-[-0.02em]">
                 Creating together
                 <br className="hidden sm:block" />{" "}
                 <em className="text-brand">just got easier.</em>

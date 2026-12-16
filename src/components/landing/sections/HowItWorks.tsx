@@ -1,11 +1,15 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
+import AudienceTabs, { type Audience } from "../ui/AudienceTabs";
 import Container from "../ui/Container";
 import Reveal from "../ui/Reveal";
 import SectionLabel from "../ui/SectionLabel";
 
-const journeys = [
+const journeys: { id: Audience; steps: { title: string; body: string }[] }[] = [
   {
-    title: "For customers",
+    id: "create",
     steps: [
       {
         title: "Discover local creators",
@@ -22,7 +26,7 @@ const journeys = [
     ],
   },
   {
-    title: "For creators",
+    id: "creator",
     steps: [
       {
         title: "Create your profile",
@@ -41,6 +45,8 @@ const journeys = [
 ];
 
 export default function HowItWorks() {
+  const [tab, setTab] = useState<Audience>("creator");
+
   return (
     <section id="how" className="bg-surface py-16 md:py-24">
       <Container className="grid gap-10 md:grid-cols-2 md:gap-12 lg:gap-24">
@@ -59,11 +65,11 @@ export default function HowItWorks() {
             />
           </div>
         </Reveal>
-        <div className="grid gap-12">
+        <div>
+          <AudienceTabs label="How it works for" value={tab} onChange={setTab} />
           {journeys.map((j) => (
-            <div key={j.title}>
-              <h3 className="pb-4 text-[15px] font-semibold text-brand">{j.title}</h3>
-              <ol className="border-t border-stone">
+            <div key={j.id} hidden={tab !== j.id}>
+              <ol className="mt-6 border-t border-stone">
                 {j.steps.map((s, i) => (
                   <li key={s.title} className="border-b border-stone py-6">
                     <Reveal delay={i * 0.08} className="flex gap-5 md:gap-8">
@@ -71,9 +77,9 @@ export default function HowItWorks() {
                         {i + 1}
                       </span>
                       <div>
-                        <h4 className="font-serif text-[22px] leading-tight text-ink md:text-[24px]">
+                        <h3 className="font-serif text-[22px] leading-tight text-ink md:text-[24px]">
                           {s.title}
-                        </h4>
+                        </h3>
                         <p className="mt-2 text-[15px] leading-relaxed text-muted md:text-base">
                           {s.body}
                         </p>

@@ -13,6 +13,7 @@ import { buttonClasses } from "../ui/Button";
 import Container from "../ui/Container";
 import Icon from "../ui/Icon";
 import Reveal from "../ui/Reveal";
+import SectionLabel from "../ui/SectionLabel";
 
 function Field({
   label,
@@ -84,7 +85,8 @@ export default function EarningsCalculator() {
       <Container>
         <div className="mx-auto max-w-[860px]">
           <Reveal>
-            <h2 className="font-serif text-[34px] leading-[1.1] text-ink md:text-[40px] lg:text-[48px]">
+            <SectionLabel className="text-brand">Earnings estimator</SectionLabel>
+            <h2 className="mt-4 font-serif text-[34px] leading-[1.1] text-ink md:text-[40px] lg:text-[48px]">
               What could your creativity <em className="text-brand">earn you?</em>
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted">
