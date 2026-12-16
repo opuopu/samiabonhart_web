@@ -10,7 +10,7 @@ const MODES = [
     pos: "object-[20%_center]",
     alt: "A creator filming two smiling friends dancing in a kitchen.",
     title: "For me",
-    body: "They shoot it. You get edited photos the same night.",
+    body: "Find a talented creator to capture content for you.",
   },
   {
     n: "02",
@@ -18,7 +18,7 @@ const MODES = [
     pos: "object-[center_50%]",
     alt: "A phone filming two DJs live while a branded cookie is held up to the camera.",
     title: "With me",
-    body: "Make a Reel together. They direct, film and cut it.",
+    body: "Connect with another creator and bring your ideas to life together.",
   },
   {
     n: "03",
@@ -26,7 +26,7 @@ const MODES = [
     pos: "object-[90%_center]",
     alt: "A man setting up a shot of himself on a phone mounted in a ring light.",
     title: "Teach me",
-    body: "Learn light, angles and editing on your own phone.",
+    body: "Learn from skilled creators and build your own content creation skills.",
   },
 ];
 
@@ -42,8 +42,8 @@ export default function Modes() {
                 However you like to <em className="text-brand">create.</em>
               </h2>
             </div>
-            <p className="max-w-[380px] text-[17px] leading-normal text-muted">
-              Every session is one hour or less, nearby, and paid through Makora. Creators set their own rates. Examples from $30.
+            <p className="max-w-[440px] text-[17px] leading-normal text-muted">
+              For trips, small businesses, lifestyle content and everyday moments. Every session is one hour or less, nearby, and paid through Makora. Creators set their own rates. Examples from $30.
             </p>
           </div>
         </Reveal>

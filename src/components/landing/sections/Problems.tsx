@@ -42,15 +42,25 @@ export default function Problems() {
             <div>
               <SectionLabel className="text-brand">We’ve all been there</SectionLabel>
               <h2 className="mt-3 font-serif text-[34px] leading-[1.1] tracking-[-0.015em] text-ink md:text-[44px] lg:text-[52px] lg:leading-[1.05] lg:tracking-[-0.02em]">
-                You want to make content.
+                Creating together
                 <br className="hidden sm:block" />{" "}
-                <em className="text-brand">You just need a hand.</em>
+                <em className="text-brand">just got easier.</em>
               </h2>
             </div>
-            <p className="max-w-[380px] text-[17px] leading-normal text-muted">
-              Everyone has a moment where the idea is there and the help isn’t. That’s what Makora
-              is for.
-            </p>
+            <div className="max-w-[520px] space-y-3 text-[17px] leading-normal text-muted">
+              <p>
+                Makora connects people who need content with talented people who know how to create
+                it.
+              </p>
+              <p>
+                Whether you’re looking for someone to capture your moments, collaborate on content
+                or help you sharpen your creative skills, Makora brings the right people together.
+              </p>
+              <p>
+                And if creating content is your thing, Makora gives you an opportunity to get paid
+                for it.
+              </p>
+            </div>
           </div>
         </Reveal>
         <ul className="mt-10 flex flex-col gap-4 md:snap-x md:snap-mandatory md:flex-row md:overflow-x-auto md:pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0 lg:mt-12">
