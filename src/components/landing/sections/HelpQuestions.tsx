@@ -53,7 +53,7 @@ const faq: Record<Audience, { open: QA[]; more: QA[] }> = {
       },
       {
         q: "What is Makora Plus?",
-        a: "Makora Plus is an optional paid upgrade. With Plus you can see creators in other cities and other states, message creators before a trip, see who viewed your profile, browse privately, join meetups, and add more than 6 photos and videos of your work. Plus is not a badge. You can cancel anytime in the App Store or Google Play.",
+        a: "Makora Plus is an optional paid upgrade. With Plus you can see creators in other cities and other states, message creators before a trip, book video and phone chats with creators anywhere, see who viewed your profile, browse privately, join meetups, and add more than 6 photos and videos of your work. Plus is not a badge. You can cancel anytime in the App Store or Google Play.",
       },
     ],
   },

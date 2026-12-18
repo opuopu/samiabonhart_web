@@ -7,6 +7,7 @@ import { buttonClasses } from "../ui/Button";
 const perks = [
   "See creators in other cities and other states",
   "Message creators before your trip",
+  "Book video and phone chats with creators anywhere",
   "See who viewed your profile",
   "Browse privately",
   "Join meetups",
