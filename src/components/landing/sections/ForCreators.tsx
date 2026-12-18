@@ -18,6 +18,7 @@ const benefits = [
   "Keep 90% of your earnings.",
   "Free to join.",
   "Set your own rates.",
+  "Offer video and phone consultations to clients anywhere, with Makora Plus.",
   "Choose your own availability.",
   "No minimum follower count.",
 ];
