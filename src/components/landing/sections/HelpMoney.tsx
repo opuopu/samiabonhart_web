@@ -49,7 +49,7 @@ const steps: Step[] = [
   {
     time: "Sun 10:30 AM",
     title: "You approve the photos",
-    body: "Not happy? Report it within 48 hours and payment pauses.",
+    body: "Not happy? Report it within 3 days and payment pauses.",
     chip: "$81.00",
     chipNote: "to Maya in 24–48 h",
     chipClass: "bg-tint",
