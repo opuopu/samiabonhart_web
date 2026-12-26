@@ -5,7 +5,7 @@ export function GET() {
   const appId = `${process.env.APPLE_TEAM_ID ?? ""}.${process.env.APP_BUNDLE_ID ?? ""}`;
   const body = {
     applinks: {
-      details: [{ appIDs: [appId], components: [{ "/": "/c/*" }] }],
+      details: [{ appIDs: [appId], components: [{ "/": "/c/*" }, { "/": "/reset-password" }] }],
     },
   };
   return new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json" } });
