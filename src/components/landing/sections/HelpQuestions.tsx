@@ -29,7 +29,7 @@ const faq: Record<Audience, { open: QA[]; more: QA[] }> = {
       },
       {
         q: "Is my payment safe?",
-        a: "Makora holds your money until you approve the session. The creator is paid only after that, or automatically 48 hours later if you don’t report a problem.",
+        a: "Makora holds your money until you approve the session. The creator is paid only after that, or automatically 3 days (72 hours) after delivery if you don’t report a problem.",
       },
       {
         q: "What if I need to cancel?",
@@ -61,7 +61,7 @@ const faq: Record<Audience, { open: QA[]; more: QA[] }> = {
     open: [
       {
         q: "Who can join?",
-        a: "Anyone with a phone. No follower minimum. You must be 18 or older to use Makora.",
+        a: "Anyone 18 or older, from any city. No follower minimum. You can build your profile now. Clients can book you once Makora is open in your city, starting with the Miami area, and you have verified your ID and set up payouts.",
       },
       {
         q: "Do I need a large following?",
@@ -83,7 +83,7 @@ const faq: Record<Audience, { open: QA[]; more: QA[] }> = {
       },
       {
         q: "How and when do I get paid?",
-        a: "Payment is released when the client approves, or automatically after 48 hours. It usually reaches your bank 24 to 48 hours after that.",
+        a: "Payment is released when the client approves, or automatically 3 days (72 hours) after delivery. It usually reaches your bank 24 to 48 hours after that.",
       },
       {
         q: "Do I need Makora Plus to earn?",

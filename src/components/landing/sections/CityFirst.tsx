@@ -5,9 +5,9 @@ import Icon from "../ui/Icon";
 
 const cities = [
   { name: "Miami", note: "Open", open: true },
-  { name: "New York", note: "Open", open: true },
-  { name: "Los Angeles", note: "Open", open: true },
-  { name: "London", note: "Open", open: true },
+  { name: "New York", note: "Waiting list", open: false },
+  { name: "Los Angeles", note: "Waiting list", open: false },
+  { name: "London", note: "Waiting list", open: false },
 ];
 
 export default function CityFirst() {
@@ -15,12 +15,12 @@ export default function CityFirst() {
     <section id="city" className="bg-inverse py-16 md:py-24">
       <Container className="grid items-center gap-10 md:grid-cols-2 md:gap-10 lg:gap-24">
         <Reveal>
-          <SectionLabel className="text-lime">Open worldwide</SectionLabel>
+          <SectionLabel className="text-lime">Now open in Miami</SectionLabel>
           <h2 className="mt-4 font-serif text-[40px] leading-[1.1] text-cream md:text-[48px] lg:text-[56px]">
             Your city, <em className="text-lime">first.</em>
           </h2>
           <p className="mt-5 max-w-[620px] text-base leading-relaxed text-cream lg:text-lg">
-            Makora is open to the world. Download it, pick your city and see creators near you.
+            Makora starts in Miami and the area around it. Live somewhere else? Download the app and join the waiting list, and we will tell you when your city opens.
           </p>
           <div className="mt-8">
             <a
@@ -52,7 +52,7 @@ export default function CityFirst() {
             ))}
             <li className="flex items-center justify-between gap-3 py-5">
               <span className="font-serif text-2xl italic text-lime">Anywhere else</span>
-              <span className="text-[13px] text-cream">Open</span>
+              <span className="text-[13px] text-cream">Waiting list</span>
             </li>
           </ul>
         </Reveal>
