@@ -61,7 +61,7 @@ const faq: Record<Audience, { open: QA[]; more: QA[] }> = {
     open: [
       {
         q: "Who can join?",
-        a: "Anyone with a phone. No follower minimum. You must be 18 or older to use Makora.",
+        a: "Anyone 18 or older, from any city. No follower minimum. You can build your profile now. Clients can book you once Makora is open in your city, starting with the Miami area, and you have verified your ID and set up payouts.",
       },
       {
         q: "Do I need a large following?",

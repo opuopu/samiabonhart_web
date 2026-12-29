@@ -249,7 +249,7 @@ const items: { id: string; icon: IconName; lead: string; rest: string; panel: Re
     id: "verified",
     icon: "shield",
     lead: "Verified creators.",
-    rest: "Every profile is reviewed before it goes live.",
+    rest: "Every creator checks their ID before going live.",
     panel: <VerifiedPanel />,
   },
   {
