@@ -12,6 +12,7 @@ const links = [
   { href: "/#creators", label: "For creators" },
   { href: "/#find", label: "Find a creator" },
   { href: "/#how", label: "How it works" },
+  { href: "/agencies", label: "For agencies" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -32,7 +33,7 @@ export default function Nav() {
             className="h-[18px] w-auto md:h-5"
           />
         </Link>
-        <nav className="hidden items-center gap-6 md:flex lg:gap-10" aria-label="Main">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-10" aria-label="Main">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="text-[15px] text-ink hover:text-brand">
               {l.label}
@@ -44,7 +45,7 @@ export default function Nav() {
         </nav>
         <button
           type="button"
-          className="-mr-2 flex size-10 cursor-pointer items-center justify-center text-ink md:hidden"
+          className="-mr-2 flex size-10 cursor-pointer items-center justify-center text-ink lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -60,7 +61,7 @@ export default function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-x-0 top-full border-t border-stone bg-page shadow-lg md:hidden"
+            className="absolute inset-x-0 top-full border-t border-stone bg-page shadow-lg lg:hidden"
           >
             <nav className="flex flex-col gap-1 px-5 py-4" aria-label="Mobile">
               {links.map((l) => (

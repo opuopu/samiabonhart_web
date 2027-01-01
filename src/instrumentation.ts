@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/nextjs";
+import { isTokenPath } from "@/lib/studio";
 
 // Server and edge error reporting. Off unless NEXT_PUBLIC_SENTRY_DSN is set. No personal data is sent.
 export async function register() {
@@ -10,4 +11,7 @@ export async function register() {
   });
 }
 
-export const onRequestError = Sentry.captureRequestError;
+// A failed request on a private link is not reported, so the token never leaves us.
+export const onRequestError: typeof Sentry.captureRequestError = (...args) => {
+  if (!isTokenPath(args[1].path)) Sentry.captureRequestError(...args);
+};
