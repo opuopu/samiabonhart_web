@@ -92,9 +92,11 @@ export default function BookForm({ handle }: { handle: string }) {
     });
     if (!res.ok) {
       setError(res.message);
-      // The time may have just been taken, so the list is asked for again.
-      setStartsAt("");
-      setRound((n) => n + 1);
+      // Only a taken time is dropped and the list asked for again. After any other fault the choice stays.
+      if (res.status === 409) {
+        setStartsAt("");
+        setRound((n) => n + 1);
+      }
       return release();
     }
     if (res.data?.checkoutUrl) {
