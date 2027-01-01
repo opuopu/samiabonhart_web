@@ -34,7 +34,7 @@ export type PublicContract = From & {
   clientName: string;
   bodyText?: string | null;
   pdfUrl?: string | null;
-  hash: string;
+  hash: string | null;
   consentText?: string | null;
   expiresAt?: string | null;
   decidedAt?: string | null;
@@ -46,6 +46,8 @@ export type BookingService = { id: string; name: string; durationMin: number; pr
 export type BookingPage = From & { handle: string; photo?: string | null; services: BookingService[] };
 
 export type BookingRequest = From & {
+  /** The creator cancelled it after accepting. */
+  cancelled?: boolean;
   status: "AWAITING_DEPOSIT" | "PENDING" | "ACCEPTED" | "DECLINED" | "EXPIRED";
   handle?: string | null;
   serviceName: string;

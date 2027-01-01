@@ -34,7 +34,9 @@ export default function RequestView({ token, returned }: { token: string | null;
   }
   const r = result.data;
   const who = r.businessName || r.creatorName;
-  const { title, note } = states[r.status] ?? states.PENDING;
+  const { title, note } = r.cancelled
+    ? { title: "Session cancelled", note: `${who} cancelled this session.` }
+    : (states[r.status] ?? states.PENDING);
   const closed = r.status === "DECLINED" || r.status === "EXPIRED";
   const unpaid = r.status === "AWAITING_DEPOSIT" && !r.depositPaid;
 
@@ -44,7 +46,7 @@ export default function RequestView({ token, returned }: { token: string | null;
     ["When", dateTime(r.startsAt, r.timeZone)],
     ["Price", money(r.priceCents)],
   ];
-  if (r.depositCents > 0) facts.push(["Deposit", `${money(r.depositCents)} ${r.depositPaid ? "paid" : "not paid"}`]);
+  if (r.depositCents > 0) facts.push(["Deposit", `${money(r.depositCents)} ${!r.depositPaid ? "not paid" : closed ? "goes back to your card" : "paid"}`]);
 
   return (
     <section aria-live="polite">
