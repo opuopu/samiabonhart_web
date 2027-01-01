@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await getPublicCity(slug);
   if (!city) return { robots: { index: false } };
   const title = `Local content creators in ${city.name}`;
-  const description = `Book a verified photographer, videographer or teacher in ${city.name}. ${city.creatorCount} creators on Makora.`;
+  const description = `Book a verified photographer, videographer or teacher in ${city.name} on Makora.`;
   return {
     title,
     description,
@@ -36,9 +36,11 @@ export default async function CityPage({ params }: Props) {
       <main className="bg-page py-12 md:py-20">
         <Container>
           <h1 className="font-serif text-[36px] leading-[1.1] text-ink md:text-[52px]">Creators in {city.name}</h1>
-          <p className="mt-4 max-w-[640px] text-base text-muted">
-            {city.creatorCount} verified {city.creatorCount === 1 ? "creator" : "creators"} you can book in {city.name}: for you, with you, or to teach you.
-          </p>
+          {city.creatorCount > 0 && (
+            <p className="mt-4 max-w-[640px] text-base text-muted">
+              {city.creatorCount} verified {city.creatorCount === 1 ? "creator" : "creators"} you can book in {city.name}: for you, with you, or to teach you.
+            </p>
+          )}
           {city.creators.length > 0 ? (
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               {city.creators.map((c) => (

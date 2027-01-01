@@ -25,7 +25,7 @@ export default function Hero() {
           <div className="rounded-[24px] bg-surface p-5 shadow-[0_8px_30px_rgba(29,25,22,0.06)] md:p-8">
             <SectionLabel className="text-clay">Sample request</SectionLabel>
             <p className="mt-2 font-serif text-[20px] leading-snug text-ink md:mt-3 md:text-[28px]">
-              Outfit shoot in New York, NY, tonight.
+              Outfit shoot in Wynwood, Miami, tonight.
             </p>
             <p className="mt-2 text-[15px] text-muted md:mt-3">
               30 min · $60 · Maya T. is 0.9 mi away
