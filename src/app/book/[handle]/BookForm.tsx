@@ -117,7 +117,7 @@ export default function BookForm({ handle }: { handle: string }) {
       <Title>Book {who}</Title>
       <p className="mt-3 text-sm text-muted">Times are in {zoneLabel(page.timeZone)}.</p>
       <form onSubmit={submit} noValidate className={`mt-6 space-y-6 ${card}`}>
-        <fieldset>
+        <fieldset className="min-w-0">
           <legend className="text-sm font-semibold text-ink">Service</legend>
           <div className="mt-2 space-y-2">
             {page.services.map((s) => (
@@ -156,7 +156,7 @@ export default function BookForm({ handle }: { handle: string }) {
           }}
         />
 
-        <fieldset>
+        <fieldset className="min-w-0">
           <legend className="text-sm font-semibold text-ink">Time</legend>
           <div className="mt-2" aria-live="polite">
             {!query ? (
