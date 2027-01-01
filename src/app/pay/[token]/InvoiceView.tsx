@@ -45,7 +45,9 @@ export default function InvoiceView({ token, returned }: { token: string | null;
 
   const invoice = result?.ok ? result.data : null;
   const confirmed = !!invoice && (invoice.status === "PAID" || (before !== null && invoice.paidCents > before));
-  const confirming = returned === "success" && !!invoice && invoice.status !== "VOID" && !confirmed;
+  // Part paid and then given back in full: it asks for no more money.
+  const refundedInFull = invoice?.status === "PARTIAL" && invoice.balanceCents <= 0;
+  const confirming = returned === "success" && !!invoice && invoice.status !== "VOID" && !refundedInFull && !confirmed;
   const { gaveUp, again } = usePoll(confirming, reload);
 
   if (!result) return <Skeleton />;
@@ -101,13 +103,15 @@ export default function InvoiceView({ token, returned }: { token: string | null;
       </p>
       {i.address && <p className="mt-1 text-sm whitespace-pre-line text-muted">{i.address}</p>}
       {i.taxId && <p className="mt-1 text-sm break-words text-muted">Tax ID {i.taxId}</p>}
-      {i.dueDate && i.status !== "PAID" && (
+      {i.dueDate && i.status !== "PAID" && !refundedInFull && (
         <p className={`mt-1 text-sm ${i.overdue ? "font-semibold text-clay-text" : "text-muted"}`}>
           {i.overdue ? "Overdue. Was due" : "Due"} {calendarDate(i.dueDate)} ({zoneLabel(i.timeZone)})
         </p>
       )}
 
-      {i.status === "PAID" ? (
+      {refundedInFull ? (
+        <Notice tone="bg-sunken">Your payment was refunded. There is nothing to pay.</Notice>
+      ) : i.status === "PAID" ? (
         refunded > 0 ? (
           <Notice tone="bg-sunken">
             {refunded >= i.paidCents ? "This invoice was paid, and your payment was refunded." : `This invoice is paid. ${money(refunded)} was refunded to you.`}
@@ -156,7 +160,7 @@ export default function InvoiceView({ token, returned }: { token: string | null;
           {i.depositCents > 0 && <Row label="Deposit" value={money(i.depositCents)} />}
           {i.paidCents > 0 && <Row label="Paid" value={money(i.paidCents)} />}
           {refunded > 0 && <Row label="Refunded" value={money(refunded)} />}
-          <Row label={i.depositCents > 0 ? "Balance" : "To pay"} value={money(i.balanceCents)} strong />
+          <Row label="Balance due" value={money(i.balanceCents)} strong />
         </dl>
         {!!i.payments?.length && (
           <ul className="mt-4 space-y-1 text-sm text-muted">
