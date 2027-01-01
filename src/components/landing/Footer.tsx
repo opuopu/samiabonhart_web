@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Container from "./ui/Container";
+import { useStudioOn } from "./StudioFlag";
 
 const columns = [
   {
@@ -24,6 +27,7 @@ const columns = [
 ];
 
 export default function Footer() {
+  const studio = useStudioOn();
   return (
     <footer className="bg-inverse text-cream">
       <Container className="pt-14 pb-8 md:pt-16">
@@ -51,9 +55,9 @@ export default function Footer() {
                   {c.title}
                 </p>
                 <ul className="mt-2 md:mt-4 md:space-y-3.5">
-                  {c.links.map((l) => (
+                  {c.links.filter((l) => studio || l.href !== "/agencies").map((l) => (
                     <li key={l.label}>
-                      <a href={l.href} className="inline-flex min-h-10 items-center text-[15px] text-cream hover:text-lime md:min-h-0">
+                      <a href={l.href} className="inline-flex min-h-10 min-w-10 items-center text-[15px] text-cream hover:text-lime md:min-h-0 md:min-w-0">
                         {l.label}
                       </a>
                     </li>

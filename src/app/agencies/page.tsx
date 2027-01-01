@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Shell, Title } from "@/components/studio/ui";
+import { studioEnabled } from "@/lib/studioStatus";
 import LeadForm from "./LeadForm";
 
 const description = "Run a creator agency? Tell us how you work and book a call with Makora.";
@@ -19,7 +21,9 @@ const topics = [
   { title: "Contracts", text: "What your clients and creators sign." },
 ];
 
-export default function AgenciesPage() {
+export default async function AgenciesPage() {
+  if (!(await studioEnabled())) notFound();
+
   return (
     <Shell width="max-w-[960px]">
       <div className="grid gap-10 md:grid-cols-2 md:gap-12">

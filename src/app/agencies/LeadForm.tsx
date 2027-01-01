@@ -38,7 +38,8 @@ export default function LeadForm() {
       setForm(empty);
       return setSent(true);
     }
-    setError(res.message);
+    // The only 404 here is STUDIO_OFF: switched off while the page was open.
+    setError(res.status === 404 ? "We are not taking agency requests right now. Email hello@getmakora.app." : res.message);
   };
 
   if (sent) {

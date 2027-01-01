@@ -7,8 +7,9 @@ import { AnimatePresence, motion } from "motion/react";
 import Container from "./ui/Container";
 import Icon from "./ui/Icon";
 import { buttonClasses } from "./ui/Button";
+import { useStudioOn } from "./StudioFlag";
 
-const links = [
+const allLinks = [
   { href: "/#creators", label: "For creators" },
   { href: "/#find", label: "Find a creator" },
   { href: "/#how", label: "How it works" },
@@ -19,6 +20,8 @@ const links = [
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const studio = useStudioOn();
+  const links = allLinks.filter((l) => studio || l.href !== "/agencies");
 
   return (
     <header className="sticky top-0 z-50 bg-page/95 backdrop-blur">
