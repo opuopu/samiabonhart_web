@@ -21,6 +21,8 @@ export type PublicInvoice = From & {
   totalCents: number;
   depositCents: number;
   paidCents: number;
+  /** Missing on an older server. */
+  refundedCents?: number;
   balanceCents: number;
   dueDate: string | null;
   notes?: string | null;

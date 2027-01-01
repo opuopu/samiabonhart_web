@@ -86,6 +86,7 @@ export default function InvoiceView({ token, returned }: { token: string | null;
     release();
   };
 
+  const refunded = i.refundedCents ?? 0;
   const options = confirming ? [] : payOptions(i);
 
   return (
@@ -107,7 +108,13 @@ export default function InvoiceView({ token, returned }: { token: string | null;
       )}
 
       {i.status === "PAID" ? (
-        <Notice tone="bg-sage">This invoice is paid. Thank you.</Notice>
+        refunded > 0 ? (
+          <Notice tone="bg-sunken">
+            {refunded >= i.paidCents ? "This invoice was paid, and your payment was refunded." : `This invoice is paid. ${money(refunded)} was refunded to you.`}
+          </Notice>
+        ) : (
+          <Notice tone="bg-sage">This invoice is paid. Thank you.</Notice>
+        )
       ) : confirming ? (
         <Notice>
           {gaveUp ? (
@@ -148,6 +155,7 @@ export default function InvoiceView({ token, returned }: { token: string | null;
           <Row label="Total" value={money(i.totalCents)} strong />
           {i.depositCents > 0 && <Row label="Deposit" value={money(i.depositCents)} />}
           {i.paidCents > 0 && <Row label="Paid" value={money(i.paidCents)} />}
+          {refunded > 0 && <Row label="Refunded" value={money(refunded)} />}
           <Row label={i.depositCents > 0 ? "Balance" : "To pay"} value={money(i.balanceCents)} strong />
         </dl>
         {!!i.payments?.length && (

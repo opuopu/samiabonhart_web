@@ -14,7 +14,7 @@ function Document({ contract }: { contract: PublicContract }) {
   if (pdf) {
     return (
       <div className={`mt-6 ${card}`}>
-        <p className="text-ink/80">The contract is a PDF. Read all of it before you sign.</p>
+        <p className="text-ink/80">The contract is a PDF.{contract.status === "SENT" && " Read all of it before you sign."}</p>
         <a href={pdf} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", `mt-4 ${secondary}`)}>
           Open the contract
         </a>
@@ -67,7 +67,7 @@ export default function ContractView({ token }: { token: string | null }) {
     return (
       <Message title="Contract declined">
         <p>
-          &ldquo;{c.title}&rdquo; was declined{decided}. To change your mind, ask {from} to send it again.
+          &ldquo;{c.title}&rdquo; was declined{decided}. To change your mind, ask {from} for a new one.
         </p>
       </Message>
     );
@@ -83,7 +83,7 @@ export default function ContractView({ token }: { token: string | null }) {
   if (c.status === "EXPIRED" || (c.expiresAt && Date.parse(c.expiresAt) < Date.now())) {
     return (
       <Message title="This link has expired">
-        <p>Ask {from} to send the contract again.</p>
+        <p>Ask {from} for a new one.</p>
       </Message>
     );
   }
@@ -97,6 +97,8 @@ export default function ContractView({ token }: { token: string | null }) {
     await reload();
     setAsking(false);
     release();
+    // The result is at the top, and the button that was pressed is at the end of a long page.
+    if (res.ok) window.scrollTo({ top: 0 });
   };
 
   const paused = c.canSign === false;
