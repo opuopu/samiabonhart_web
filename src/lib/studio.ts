@@ -11,6 +11,7 @@ export type PublicInvoice = From & {
   overdue?: boolean;
   logoUrl?: string | null;
   address?: string | null;
+  taxId?: string | null;
   clientName: string;
   lines: { description: string; qty: number; unitPriceCents: number }[];
   subtotalCents: number;
@@ -35,6 +36,8 @@ export type PublicContract = From & {
   bodyText?: string | null;
   pdfUrl?: string | null;
   hash: string | null;
+  /** False while the creator's account is paused. Missing on an older server. */
+  canSign?: boolean;
   consentText?: string | null;
   expiresAt?: string | null;
   decidedAt?: string | null;

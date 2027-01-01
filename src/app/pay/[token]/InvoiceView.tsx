@@ -99,6 +99,7 @@ export default function InvoiceView({ token, returned }: { token: string | null;
         From {from} to {i.clientName}
       </p>
       {i.address && <p className="mt-1 text-sm whitespace-pre-line text-muted">{i.address}</p>}
+      {i.taxId && <p className="mt-1 text-sm break-words text-muted">Tax ID {i.taxId}</p>}
       {i.dueDate && i.status !== "PAID" && (
         <p className={`mt-1 text-sm ${i.overdue ? "font-semibold text-clay-text" : "text-muted"}`}>
           {i.overdue ? "Overdue. Was due" : "Due"} {calendarDate(i.dueDate)} ({zoneLabel(i.timeZone)})
