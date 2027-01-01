@@ -3,38 +3,19 @@
 import { useState, type FormEvent } from "react";
 import Button, { buttonClasses } from "@/components/landing/ui/Button";
 import { useLock, useResource } from "@/components/studio/hooks";
-import {
-  card,
-  ErrorText,
-  Field,
-  LoadFailed,
-  Message,
-  Skeleton,
-  Title,
-} from "@/components/studio/ui";
+import { card, ErrorText, Field, LoadFailed, Message, Skeleton, Title } from "@/components/studio/ui";
 import { dateTime, studioApi, type PublicContract } from "@/lib/studio";
 
-const CONSENT =
-  "I have read this contract. I agree to it and to signing it electronically.";
+const CONSENT = "I have read this contract. I agree to it and to signing it electronically.";
 const secondary = "!border !border-brand !bg-transparent !text-brand";
 
 function Document({ contract }: { contract: PublicContract }) {
-  const pdf =
-    contract.pdfUrl && /^https?:\/\//.test(contract.pdfUrl)
-      ? contract.pdfUrl
-      : null;
+  const pdf = contract.pdfUrl && /^https?:\/\//.test(contract.pdfUrl) ? contract.pdfUrl : null;
   if (pdf) {
     return (
       <div className={`mt-6 ${card}`}>
-        <p className="text-ink/80">
-          The contract is a PDF. Read all of it before you sign.
-        </p>
-        <a
-          href={pdf}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonClasses("primary", `mt-4 ${secondary}`)}
-        >
+        <p className="text-ink/80">The contract is a PDF. Read all of it before you sign.</p>
+        <a href={pdf} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", `mt-4 ${secondary}`)}>
           Open the contract
         </a>
       </div>
@@ -42,17 +23,13 @@ function Document({ contract }: { contract: PublicContract }) {
   }
   return (
     <div className={`mt-6 ${card}`}>
-      <p className="text-[15px] leading-relaxed break-words whitespace-pre-wrap text-ink">
-        {contract.bodyText}
-      </p>
+      <p className="text-[15px] leading-relaxed break-words whitespace-pre-wrap text-ink">{contract.bodyText}</p>
     </div>
   );
 }
 
 export default function ContractView({ token }: { token: string | null }) {
-  const { result, reload, retry } = useResource<PublicContract>(
-    token ? `/public/studio/contract/${token}` : null,
-  );
+  const { result, reload, retry } = useResource<PublicContract>(token ? `/public/studio/contract/${token}` : null);
   const { busy, take, release } = useLock();
   const [name, setName] = useState("");
   const [agree, setAgree] = useState(false);
@@ -63,10 +40,7 @@ export default function ContractView({ token }: { token: string | null }) {
   if (!result.ok) {
     return result.status === 404 ? (
       <Message title="Contract not found">
-        <p>
-          Check that you opened the full link from the email, or ask the sender
-          for a new one.
-        </p>
+        <p>Check that you opened the full link from the email, or ask the sender for a new one.</p>
       </Message>
     ) : (
       <LoadFailed message={result.message} onRetry={retry} />
@@ -93,8 +67,7 @@ export default function ContractView({ token }: { token: string | null }) {
     return (
       <Message title="Contract declined">
         <p>
-          &ldquo;{c.title}&rdquo; was declined{decided}. To change your mind,
-          ask {from} to send it again.
+          &ldquo;{c.title}&rdquo; was declined{decided}. To change your mind, ask {from} to send it again.
         </p>
       </Message>
     );
@@ -107,10 +80,7 @@ export default function ContractView({ token }: { token: string | null }) {
     );
   }
   // eslint-disable-next-line react-hooks/purity -- the API decides; this only hides a form it would refuse
-  if (
-    c.status === "EXPIRED" ||
-    (c.expiresAt && Date.parse(c.expiresAt) < Date.now())
-  ) {
+  if (c.status === "EXPIRED" || (c.expiresAt && Date.parse(c.expiresAt) < Date.now())) {
     return (
       <Message title="This link has expired">
         <p>Ask {from} to send the contract again.</p>
@@ -121,10 +91,7 @@ export default function ContractView({ token }: { token: string | null }) {
   const act = async (action: "sign" | "decline", body: object) => {
     if (!take()) return;
     setError(null);
-    const res = await studioApi(
-      `/public/studio/contract/${token}/${action}`,
-      body,
-    );
+    const res = await studioApi(`/public/studio/contract/${token}/${action}`, body);
     if (!res.ok) setError(res.message);
     // The new state comes from the API, never from the button that was pressed.
     await reload();
@@ -148,19 +115,13 @@ export default function ContractView({ token }: { token: string | null }) {
       <p className="mt-3 break-words text-base text-ink/80">
         From {from} to {c.clientName}
       </p>
-      {c.expiresAt && (
-        <p className="mt-1 text-sm text-muted">
-          Open until {dateTime(c.expiresAt, c.timeZone)}
-        </p>
-      )}
+      {c.expiresAt && <p className="mt-1 text-sm text-muted">Open until {dateTime(c.expiresAt, c.timeZone)}</p>}
 
       <Document contract={c} />
 
       <form onSubmit={sign} noValidate className={`mt-6 ${card}`}>
         {paused ? (
-          <p className="text-sm text-ink">
-            This contract cannot be signed right now. Please contact {from}.
-          </p>
+          <p className="text-sm text-ink">This contract cannot be signed right now. Please contact {from}.</p>
         ) : (
           <>
             <Field
@@ -184,29 +145,13 @@ export default function ContractView({ token }: { token: string | null }) {
         )}
         <ErrorText>{error}</ErrorText>
         {asking ? (
-          <div
-            role="alertdialog"
-            aria-label="Decline this contract?"
-            className="mt-6 rounded-md bg-sunken p-4"
-          >
-            <p className="text-sm text-ink">
-              Decline this contract? {from} will be told, and you cannot sign it
-              after.
-            </p>
+          <div role="alertdialog" aria-label="Decline this contract?" className="mt-6 rounded-md bg-sunken p-4">
+            <p className="text-sm text-ink">Decline this contract? {from} will be told, and you cannot sign it after.</p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <Button
-                autoFocus
-                disabled={busy}
-                onClick={() => act("decline", {})}
-                className="disabled:opacity-60"
-              >
+              <Button autoFocus disabled={busy} onClick={() => act("decline", {})} className="disabled:opacity-60">
                 {busy ? "Declining..." : "Yes, decline"}
               </Button>
-              <Button
-                disabled={busy}
-                onClick={() => setAsking(false)}
-                className={secondary}
-              >
+              <Button disabled={busy} onClick={() => setAsking(false)} className={secondary}>
                 Keep it
               </Button>
             </div>
@@ -214,19 +159,11 @@ export default function ContractView({ token }: { token: string | null }) {
         ) : (
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             {!paused && (
-              <Button
-                type="submit"
-                disabled={busy}
-                className="disabled:cursor-not-allowed disabled:opacity-60"
-              >
+              <Button type="submit" disabled={busy} className="disabled:cursor-not-allowed disabled:opacity-60">
                 {busy ? "Signing..." : "Sign contract"}
               </Button>
             )}
-            <Button
-              disabled={busy}
-              onClick={() => setAsking(true)}
-              className={secondary}
-            >
+            <Button disabled={busy} onClick={() => setAsking(true)} className={secondary}>
               Decline
             </Button>
           </div>
