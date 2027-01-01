@@ -23,7 +23,7 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-50 bg-page/95 backdrop-blur">
       <Container className="flex h-[72px] items-center justify-between md:h-[90px]">
-        <Link href="/" aria-label="Makora home" onClick={close}>
+        <Link href="/" aria-label="Makora home" onClick={close} className="flex min-h-10 items-center">
           <Image
             src="/brand/makora-wordmark-forest.svg"
             alt="Makora"
