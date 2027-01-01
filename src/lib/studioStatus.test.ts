@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import AgenciesPage from "@/app/agencies/page";
@@ -40,7 +40,7 @@ describe("studioEnabled", () => {
   it("links to /agencies from the header and footer only when on", () => {
     for (const value of [true, false]) {
       for (const part of [Nav, Footer]) {
-        const html = renderToStaticMarkup(createElement(StudioFlagProvider, { value, children: createElement(part) }));
+        const html = renderToStaticMarkup(createElement(StudioFlagProvider, { value } as ComponentProps<typeof StudioFlagProvider>, createElement(part)));
         expect(html.includes('href="/agencies"')).toBe(value);
       }
     }
