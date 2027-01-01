@@ -19,7 +19,7 @@ const columns = [
     links: [
       { label: "Terms", href: "/terms" },
       { label: "Privacy", href: "/privacy" },
-      { label: "Creator terms", href: "/creator-terms" },
+      { label: "Creator Agreement", href: "/creator-terms" },
       { label: "Refund policy", href: "/refunds" },
       { label: "Community guidelines", href: "/guidelines" },
     ],
