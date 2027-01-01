@@ -114,6 +114,10 @@ export const checkoutReturn = (value: unknown): CheckoutReturn =>
 
 export type PayPart = "DEPOSIT" | "BALANCE" | "FULL";
 
+/** All the money went back. A paid invoice stays PAID, a part-paid one has no balance left. */
+export const isRefundedInFull = (i: Pick<PublicInvoice, "status" | "paidCents" | "balanceCents" | "refundedCents">) =>
+  i.status === "PAID" ? i.paidCents > 0 && (i.refundedCents ?? 0) >= i.paidCents : i.status === "PARTIAL" && i.balanceCents <= 0;
+
 /** The buttons to offer for an invoice, the first one being the main one. */
 export function payOptions(i: Pick<PublicInvoice, "status" | "depositCents" | "paidCents" | "balanceCents">): { part: PayPart; cents: number }[] {
   if ((i.status !== "SENT" && i.status !== "PARTIAL") || i.balanceCents <= 0) return [];

@@ -3,6 +3,7 @@ import {
   calendarDate,
   checkoutReturn,
   dateTime,
+  isRefundedInFull,
   isTokenPath,
   looksLikeToken,
   money,
@@ -28,6 +29,16 @@ describe("safeCheckoutUrl", () => {
     ]) {
       expect(safeCheckoutUrl(bad)).toBeNull();
     }
+  });
+});
+
+describe("isRefundedInFull", () => {
+  it("is true only once all the money went back", () => {
+    const paid = { status: "PAID" as const, paidCents: 10000, balanceCents: 0 };
+    expect(isRefundedInFull({ ...paid, refundedCents: 10000 })).toBe(true);
+    expect(isRefundedInFull({ ...paid, refundedCents: 4000 })).toBe(false);
+    expect(isRefundedInFull(paid)).toBe(false);
+    expect(isRefundedInFull({ ...paid, status: "PARTIAL", paidCents: 3000, refundedCents: 3000 })).toBe(true);
   });
 });
 

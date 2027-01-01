@@ -7,6 +7,7 @@ import { card, ErrorText, LoadFailed, Message, Notice, Skeleton, Title } from "@
 import {
   calendarDate,
   dateOf,
+  isRefundedInFull,
   money,
   payOptions,
   studioApi,
@@ -45,8 +46,7 @@ export default function InvoiceView({ token, returned }: { token: string | null;
 
   const invoice = result?.ok ? result.data : null;
   const confirmed = !!invoice && (invoice.status === "PAID" || (before !== null && invoice.paidCents > before));
-  // Part paid and then given back in full: it asks for no more money.
-  const refundedInFull = invoice?.status === "PARTIAL" && invoice.balanceCents <= 0;
+  const refundedInFull = !!invoice && isRefundedInFull(invoice);
   const confirming = returned === "success" && !!invoice && invoice.status !== "VOID" && !refundedInFull && !confirmed;
   const { gaveUp, again } = usePoll(confirming, reload);
 
@@ -114,7 +114,7 @@ export default function InvoiceView({ token, returned }: { token: string | null;
       ) : i.status === "PAID" ? (
         refunded > 0 ? (
           <Notice tone="bg-sunken">
-            {refunded >= i.paidCents ? "This invoice was paid, and your payment was refunded." : `This invoice is paid. ${money(refunded)} was refunded to you.`}
+            This invoice is paid. {money(refunded)} was refunded to you.
           </Notice>
         ) : (
           <Notice tone="bg-sage">This invoice is paid. Thank you.</Notice>
