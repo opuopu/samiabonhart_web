@@ -33,7 +33,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "5. Payments and fees",
-        "body": "Clients pay in the app. We hold the payment until the session is complete. After the Creator delivers, the Client has 3 days (72 hours) to approve or raise an issue. If the Client does nothing, the payment is released automatically. Creators receive 90% of the session price and Makora keeps 10% as a service fee. Payouts normally arrive within 24 to 48 hours after release, depending on your bank and payment provider. Payments are processed by Stripe, whose terms also apply. Prices are shown in US dollars (USD) and may include taxes where required. Creators deliver within 7 days of the session; they can ask for more time, which the Client can accept or decline, and if nothing is delivered the Client can get a full refund, with Makora refunding automatically 7 days after the due date."
+        "body": "Clients pay in the app. We hold the payment until the session is complete. After the Creator delivers, the Client has 48 hours to approve or raise an issue. If the Client does nothing, the payment is released automatically. Creators receive 90% of the session price and Makora keeps 10% as a service fee. Payouts normally arrive within 24 to 48 hours after release, depending on your bank and payment provider. Payments are processed by Stripe, whose terms also apply. Prices are shown in US dollars (USD) and may include taxes where required. Creators deliver within 7 days of the session; they can ask for more time, which the Client can accept or decline, and if nothing is delivered the Client can get a full refund, with Makora refunding automatically 7 days after the due date."
       },
       {
         "heading": "6. Cancellations and refunds",
@@ -203,7 +203,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "5. Delivering content and getting paid",
-        "body": "Deliver the agreed content through the app. Clients see a preview first, and full files are unlocked when payment is released. The Client has 3 days (72 hours) to approve or raise an issue, after which payment is released automatically. Payouts usually arrive in 24 to 48 hours. Payments may be held or reversed in cases of fraud, refunds, chargebacks or rule breaches. New creators may have a reserve held against disputes. Creators deliver within 7 days of the session; they can ask for more time, which the Client can accept or decline, and if nothing is delivered the Client can get a full refund, with Makora refunding automatically 7 days after the due date."
+        "body": "Deliver the agreed content through the app. Clients see a preview first, and full files are unlocked when payment is released. The Client has 48 hours to approve or raise an issue, after which payment is released automatically. Payouts usually arrive in 24 to 48 hours. Payments may be held or reversed in cases of fraud, refunds, chargebacks or rule breaches. New creators may have a reserve held against disputes. Creators deliver within 7 days of the session; they can ask for more time, which the Client can accept or decline, and if nothing is delivered the Client can get a full refund, with Makora refunding automatically 7 days after the due date."
       },
       {
         "heading": "6. Cancellation by clients",
@@ -245,7 +245,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
     "sections": [
       {
         "heading": "How your money is handled",
-        "body": "When you book, your payment is held by Makora and is not paid to the Creator until the session is complete and you approve (or 3 days pass after delivery)."
+        "body": "When you book, your payment is held by Makora and is not paid to the Creator until the session is complete and you approve (or 48 hours pass after delivery)."
       },
       {
         "heading": "Creator declines or does not reply",
@@ -261,7 +261,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "After the session has started",
-        "body": "Sessions cannot be cancelled once started. If something went wrong, use Report a problem within 3 days (72 hours) of delivery."
+        "body": "Sessions cannot be cancelled once started. If something went wrong, use Report a problem within 48 hours of delivery."
       },
       {
         "heading": "Creator cancels or does not show up",
@@ -273,7 +273,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
       },
       {
         "heading": "Problems with the content",
-        "body": "After delivery you have 3 days (72 hours) to approve or report an issue. If you report an issue, payment stays on hold while we review the chat, check-in and delivery records. We may refund fully, partly or release payment to the Creator. Our decision is based on the evidence. Content that has been delivered and not reported within 3 days (72 hours) is treated as accepted. Creators deliver within 7 days of the session; they can ask for more time, which the Client can accept or decline, and if nothing is delivered the Client can get a full refund, with Makora refunding automatically 7 days after the due date."
+        "body": "After delivery you have 48 hours to approve or report an issue. If you report an issue, payment stays on hold while we review the chat, check-in and delivery records. We may refund fully, partly or release payment to the Creator. Our decision is based on the evidence. Content that has been delivered and not reported within 48 hours is treated as accepted. Creators deliver within 7 days of the session; they can ask for more time, which the Client can accept or decline, and if nothing is delivered the Client can get a full refund, with Makora refunding automatically 7 days after the due date."
       },
       {
         "heading": "Technical or safety problems",
