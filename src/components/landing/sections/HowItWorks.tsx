@@ -38,7 +38,7 @@ const journeys: { id: Audience; steps: { title: string; body: string }[] }[] = [
       },
       {
         title: "Accept bookings, create and get paid",
-        body: "Payment is released when the client approves, or after 3 days. 90% goes to you.",
+        body: "Payment is released when the client approves, or after 48 hours. 90% goes to you.",
       },
     ],
   },

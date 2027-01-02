@@ -186,7 +186,7 @@ export default function InvoiceView({ token, returned }: { token: string | null;
                   {partLabel[o.part]} · {money(o.cents)}
                 </Button>
               ))}
-              <p className="text-center text-sm text-muted">{busy ? "Opening payment..." : "Card payment on Stripe."}</p>
+              {busy && <p className="text-center text-sm text-muted">Opening payment...</p>}
             </div>
           ))}
         <ErrorText>{error}</ErrorText>
@@ -197,6 +197,12 @@ export default function InvoiceView({ token, returned }: { token: string | null;
           <h2 className="text-sm font-semibold text-ink">Notes</h2>
           <p className="mt-2 text-sm break-words whitespace-pre-line text-ink/80">{i.notes}</p>
         </section>
+      )}
+
+      {i.cardPayments !== false && (
+        <p className="mt-6 text-center text-sm text-muted">
+          Payments are processed securely by Stripe. Your card details are not stored by the creator or Makora.
+        </p>
       )}
     </article>
   );

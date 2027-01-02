@@ -31,6 +31,14 @@ export type PublicInvoice = From & {
   cardPayments?: boolean;
 };
 
+export type ContractDocument = {
+  number: string;
+  title: string;
+  notice: string;
+  /** `fill` marks what the creator filled in. */
+  clauses: { n: number; heading: string; runs: { text: string; fill: boolean }[] }[];
+};
+
 export type PublicContract = From & {
   title: string;
   status: "SENT" | "SIGNED" | "DECLINED" | "EXPIRED" | "VOID";
@@ -44,7 +52,17 @@ export type PublicContract = From & {
   expiresAt?: string | null;
   decidedAt?: string | null;
   signerName?: string | null;
+  /** The fields below are missing on an older server. `document` is also null for an uploaded PDF. */
+  document?: ContractDocument | null;
+  consentShort?: string | null;
+  creatorSignerName?: string | null;
+  creatorSignedAt?: string | null;
+  asksPortfolio?: boolean;
+  noPortfolio?: boolean | null;
 };
+
+/** The signed PDF of a contract, opened with the same link. */
+export const signedCopyUrl = (token: string) => `${API}/public/studio/contract/${token}/pdf`;
 
 export type BookingService = { id: string; name: string; durationMin: number; priceCents: number; depositPct: number };
 
