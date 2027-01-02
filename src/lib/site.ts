@@ -1,5 +1,5 @@
-/** Public origin of this site. Set NEXT_PUBLIC_SITE_URL in each environment. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+/** Public origin of this site, used in canonical links, the sitemap and shared links. NEXT_PUBLIC_SITE_URL overrides it. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://getmakora.app" : "http://localhost:3000")).replace(/\/$/, "");
 
 export const siteName = "Makora";
 export const siteTitle = "Makora | Find Local Creators & Get Paid to Create";
