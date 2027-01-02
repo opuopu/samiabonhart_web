@@ -6,12 +6,15 @@ import LeadForm from "./LeadForm";
 
 const description = "Run a creator agency? Tell us how you work and book a call with Makora.";
 
-export const metadata: Metadata = {
-  title: "For agencies",
-  description,
-  alternates: { canonical: "/agencies" },
-  openGraph: { title: "For agencies", description, url: "/agencies" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  if (!(await studioEnabled())) return { title: "Page not found", robots: { index: false } };
+  return {
+    title: "For agencies",
+    description,
+    alternates: { canonical: "/agencies" },
+    openGraph: { title: "For agencies", description, url: "/agencies" },
+  };
+}
 
 // Topics for a call, not finished features.
 const topics = [
