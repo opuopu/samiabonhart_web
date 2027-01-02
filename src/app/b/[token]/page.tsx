@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/landing/Nav";
 import Footer from "@/components/landing/Footer";
 import Container from "@/components/landing/ui/Container";
+import { siteUrl } from "@/lib/site";
 import LocalTime from "./LocalTime";
 
 // BOOK-12: a booking someone shared with a friend. Safe fields only: creator first name and
@@ -19,7 +20,7 @@ type Shared = {
 type Props = { params: Promise<{ token: string }> };
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+const SITE = siteUrl;
 
 const STATUS: Record<string, { label: string; note: string; tone: string }> = {
   REQUESTED: { label: "Requested", note: "Waiting for the creator to accept.", tone: "bg-marigold text-ink" },
