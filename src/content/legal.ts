@@ -13,7 +13,7 @@ export type LegalPage = {
 export const legalPages: Record<LegalSlug, LegalPage> = {
   "terms": {
     "title": "Terms of Service",
-    "intro": "Last updated: December 2026. These terms are a contract between you and Makora Inc., a Delaware corporation (\"Makora\", \"we\", \"us\"). Please read them carefully.",
+    "intro": "Last updated: January 2027. These terms are a contract between you and Makora Inc., a Delaware corporation (\"Makora\", \"we\", \"us\"). Please read them carefully.",
     "sections": [
       {
         "heading": "1. What Makora is",
@@ -183,7 +183,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
   },
   "creator-terms": {
     "title": "Creator Agreement",
-    "intro": "Last updated: December 2026. This agreement applies to you when you use Makora as a Creator, in addition to the Terms of Service.",
+    "intro": "Last updated: January 2027. This agreement applies to you when you use Makora as a Creator, in addition to the Terms of Service.",
     "sections": [
       {
         "heading": "1. Independent creator",
@@ -241,7 +241,7 @@ export const legalPages: Record<LegalSlug, LegalPage> = {
   },
   "refunds": {
     "title": "Refund Policy",
-    "intro": "Last updated: December 2026. How cancellations, refunds and payment releases work. The Terms of Service also apply.",
+    "intro": "Last updated: January 2027. How cancellations, refunds and payment releases work. The Terms of Service also apply.",
     "sections": [
       {
         "heading": "How your money is handled",

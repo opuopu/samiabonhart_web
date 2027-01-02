@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Fragment, useState, type FormEvent } from "react";
 import Button, { buttonClasses } from "@/components/landing/ui/Button";
 import { useLock, useResource } from "@/components/studio/hooks";
 import { card, ErrorText, Field, LoadFailed, Message, Skeleton, Title } from "@/components/studio/ui";
@@ -9,7 +9,26 @@ import { dateTime, signedCopyUrl, studioApi, type ContractDocument, type PublicC
 const CONSENT = "I have read this contract. I agree to it and to signing it electronically.";
 const secondary = "!border !border-brand !bg-transparent !text-brand";
 
-function Clauses({ doc }: { doc: ContractDocument }) {
+/** The portfolio box comes in the text as "[ ]". */
+function withBox(text: string, ticked: boolean) {
+  return text.split("[ ]").flatMap((part, n) =>
+    n === 0
+      ? [part]
+      : [
+          <span
+            key={n}
+            role="img"
+            aria-label={ticked ? "Ticked box" : "Empty box"}
+            className="inline-flex size-3.5 items-center justify-center border border-ink align-[-2px] text-xs leading-none"
+          >
+            {ticked && "✓"}
+          </span>,
+          part,
+        ],
+  );
+}
+
+function Clauses({ doc, ticked }: { doc: ContractDocument; ticked: boolean }) {
   return (
     <div className={`mt-6 ${card}`}>
       {doc.notice && (
@@ -25,10 +44,10 @@ function Clauses({ doc }: { doc: ContractDocument }) {
               {clause.runs.map((run, n) =>
                 run.fill ? (
                   <span key={n} className="font-medium underline underline-offset-4">
-                    {run.text}
+                    {withBox(run.text, ticked)}
                   </span>
                 ) : (
-                  run.text
+                  <Fragment key={n}>{withBox(run.text, ticked)}</Fragment>
                 ),
               )}
             </p>
@@ -163,7 +182,7 @@ export default function ContractView({ token }: { token: string | null }) {
           <>
             <h2 className="mt-10 font-serif text-[26px] leading-tight break-words text-ink">{doc.title}</h2>
             <p className="mt-2 text-sm break-words text-muted">Document {doc.number}</p>
-            <Clauses doc={doc} />
+            <Clauses doc={doc} ticked={!!c.noPortfolio} />
           </>
         ) : (
           !uploaded && <Document contract={c} />
@@ -229,7 +248,7 @@ export default function ContractView({ token }: { token: string | null }) {
       </p>
       {c.expiresAt && <p className="mt-1 text-sm text-muted">Open until {dateTime(c.expiresAt, c.timeZone)}</p>}
 
-      {doc ? <Clauses doc={doc} /> : <Document contract={c} />}
+      {doc ? <Clauses doc={doc} ticked={!!c.noPortfolio} /> : <Document contract={c} />}
       <Signatures contract={c} />
 
       <form onSubmit={sign} noValidate className={`mt-6 ${card}`}>
