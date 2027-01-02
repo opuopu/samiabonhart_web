@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 
 const FIELDS = {
@@ -40,6 +40,15 @@ function Word({
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("touchstart", onDown);
     };
+  }, [open]);
+
+  // On a narrow screen a word near the right edge would push its list off the page.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!open || !list) return;
+    list.style.translate = "";
+    const over = list.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+    if (over > 0) list.style.translate = `${-over}px 0`;
   }, [open]);
 
   useEffect(() => {
@@ -156,7 +165,7 @@ export default function RequestSentence() {
 
   return (
     <MotionConfig reducedMotion="never">
-      <p className="font-serif text-[24px] leading-[1.25] tracking-[-0.01em] text-ink md:text-[34px] md:leading-[1.1] md:tracking-[-0.015em]">
+      <div className="font-serif text-[24px] leading-[1.25] tracking-[-0.01em] text-ink md:text-[34px] md:leading-[1.1] md:tracking-[-0.015em]">
         I want someone to{" "}
         <Word label="What they do" options={FIELDS.mode} value={v.mode} onChange={set("mode")} />{" "}
         my{" "}
@@ -168,7 +177,7 @@ export default function RequestSentence() {
         <span className="whitespace-nowrap">
           <Word label="When" options={FIELDS.time} value={v.time} onChange={set("time")} />.
         </span>
-      </p>
+      </div>
     </MotionConfig>
   );
 }

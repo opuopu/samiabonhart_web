@@ -51,7 +51,7 @@ async function load(token: string): Promise<Shared | null> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { token } = await params;
   return {
-    title: "A shared booking · Makora",
+    title: "A shared booking",
     robots: { index: false, follow: false },
     alternates: { canonical: `${SITE}/b/${token}` },
   };

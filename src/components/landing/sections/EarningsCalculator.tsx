@@ -51,7 +51,7 @@ function Field({
             onBlur={() => {
               if (value === "" || value === ".") onText("0");
             }}
-            className="w-full min-w-0 bg-transparent text-right text-[16px] font-semibold text-ink outline-none"
+            className="h-full w-full min-w-0 bg-transparent text-right text-[16px] font-semibold text-ink outline-none"
           />
         </span>
       </div>
@@ -63,7 +63,7 @@ function Field({
         step={step}
         value={Math.min(Number(value) || 0, sliderMax)}
         onChange={(e) => onText(e.target.value)}
-        className="mt-3 h-8 w-full cursor-pointer accent-brand"
+        className="mt-2 h-10 w-full cursor-pointer accent-brand"
       />
     </div>
   );

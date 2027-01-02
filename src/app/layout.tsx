@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Lora } from "next/font/google";
 import StoreProvider from "@/redux/StoreProvider";
+import { StudioFlagProvider } from "@/components/landing/StudioFlag";
+import { studioEnabled } from "@/lib/studioStatus";
 import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -43,11 +45,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${lora.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-page text-ink">
-        <StoreProvider>{children}</StoreProvider>
+        <StudioFlagProvider value={await studioEnabled()}>
+          <StoreProvider>{children}</StoreProvider>
+        </StudioFlagProvider>
       </body>
     </html>
   );

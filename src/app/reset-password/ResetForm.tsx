@@ -9,7 +9,7 @@ type State = "form" | "sending" | "done" | "expired";
 
 const fieldBox =
   "mt-2 flex h-12 items-center rounded-full border border-stone bg-surface px-5 focus-within:border-brand focus-within:ring-1 focus-within:ring-brand";
-const fieldInput = "w-full min-w-0 bg-transparent text-[16px] text-ink outline-none placeholder:text-muted";
+const fieldInput = "h-full w-full min-w-0 bg-transparent text-[16px] text-ink outline-none placeholder:text-muted";
 
 function Heading({ lead, accent }: { lead: string; accent: string }) {
   return (
@@ -106,7 +106,7 @@ export default function ResetForm({ token }: { token: string | null }) {
             type="button"
             onClick={() => setShow((s) => !s)}
             aria-pressed={show}
-            className="ml-3 shrink-0 cursor-pointer text-sm font-semibold text-brand"
+            className="-mr-2 ml-1 h-10 min-w-12 shrink-0 cursor-pointer text-sm font-semibold text-brand"
           >
             {show ? "Hide" : "Show"}
           </button>

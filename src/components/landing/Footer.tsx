@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Container from "./ui/Container";
+import { useStudioOn } from "./StudioFlag";
 
 const columns = [
   {
@@ -7,6 +10,7 @@ const columns = [
     links: [
       { label: "How it works", href: "/#how" },
       { label: "For creators", href: "/#creators" },
+      { label: "For agencies", href: "/agencies" },
       { label: "FAQ", href: "/#faq" },
     ],
   },
@@ -15,7 +19,7 @@ const columns = [
     links: [
       { label: "Terms", href: "/terms" },
       { label: "Privacy", href: "/privacy" },
-      { label: "Creator terms", href: "/creator-terms" },
+      { label: "Creator Agreement", href: "/creator-terms" },
       { label: "Refund policy", href: "/refunds" },
       { label: "Community guidelines", href: "/guidelines" },
     ],
@@ -23,6 +27,7 @@ const columns = [
 ];
 
 export default function Footer() {
+  const studio = useStudioOn();
   return (
     <footer className="bg-inverse text-cream">
       <Container className="pt-14 pb-8 md:pt-16">
@@ -49,10 +54,10 @@ export default function Footer() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-marigold">
                   {c.title}
                 </p>
-                <ul className="mt-4 space-y-3.5">
-                  {c.links.map((l) => (
+                <ul className="mt-2 md:mt-4 md:space-y-3.5">
+                  {c.links.filter((l) => studio || l.href !== "/agencies").map((l) => (
                     <li key={l.label}>
-                      <a href={l.href} className="text-[15px] text-cream hover:text-lime">
+                      <a href={l.href} className="inline-flex min-h-10 min-w-10 items-center text-[15px] text-cream hover:text-lime md:min-h-0 md:min-w-0">
                         {l.label}
                       </a>
                     </li>
@@ -63,7 +68,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-12 border-t border-cream/15 pt-6 text-[13px] text-cream/70">
-          <p>© 2026 Makora Inc. · You must be 18 or older.</p>
+          <p>© {new Date().getFullYear()} Makora Inc. · You must be 18 or older.</p>
         </div>
       </Container>
     </footer>

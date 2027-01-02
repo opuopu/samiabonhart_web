@@ -36,7 +36,7 @@ const CARDS = [
 
 export default function FindCreator() {
   return (
-    <section id="find" className="bg-page py-16 md:py-20 lg:py-[100px]">
+    <section id="find" className="overflow-x-clip bg-page py-16 md:py-20 lg:py-[100px]">
       <Container>
         <SectionLabel className="text-brand">Find a creator</SectionLabel>
         <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:items-center lg:gap-14">

@@ -19,7 +19,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await getLegalPage((await params).slug);
-  return page ? { title: `${page.title} · Makora` } : {};
+  return page ? { title: page.title } : {};
 }
 
 export default async function LegalPage({ params }: Props) {
